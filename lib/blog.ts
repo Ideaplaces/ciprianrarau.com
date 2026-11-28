@@ -52,6 +52,17 @@ function listFiles(): string[] {
     .filter((f) => f.endsWith('.md') || f.endsWith('.mdx'));
 }
 
+// YAML parses an unquoted date as a Date object, which renders differently on
+// the server and in the browser and breaks hydration. Dates leave here as strings.
+export function normalizeFrontmatter(data: Record<string, unknown>): PostFrontmatter {
+  const asString = (v: unknown) => (v instanceof Date ? v.toISOString() : v);
+  return {
+    ...data,
+    publishDate: asString(data.publishDate),
+    ...(data.updateDate !== undefined && { updateDate: asString(data.updateDate) }),
+  } as PostFrontmatter;
+}
+
 function readPost(file: string): Post {
   const slug = file.replace(/\.mdx?$/, '');
   const raw = fs.readFileSync(path.join(BLOG_DIR, file), 'utf8');
@@ -59,7 +70,7 @@ function readPost(file: string): Post {
   const minutes = Math.max(1, Math.round(readingTime(content).minutes));
   return {
     slug,
-    frontmatter: data as PostFrontmatter,
+    frontmatter: normalizeFrontmatter(data),
     content,
     readingMinutes: minutes,
   };
