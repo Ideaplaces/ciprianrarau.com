@@ -197,6 +197,12 @@
       "draft_id": 213649488,
       "title": "I Open Sourced My Voice Twin: A Year of Wispr Flow as a Graph I Can Wander",
       "synced_at": "2026-05-03T18:00:00+00:00"
+    },
+    "security-at-the-database-level": {
+      "hash": "5fc0f66f4259bcc8",
+      "draft_id": 226953236,
+      "title": "In TourCockpit, the Database Decides Who Sees What",
+      "synced_at": "2026-11-28T20:15:00+00:00"
     }
   }
 }
