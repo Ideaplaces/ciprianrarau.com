@@ -1,13 +1,15 @@
 name: Sync Blog Posts to Substack
 
 on:
-  push:
+  # After the site deploy, not on the push: Substack copies each image from
+  # ciprianrarau.com, so the new images have to be live first.
+  workflow_run:
+    workflows: ['Build and Deploy to Azure']
+    types: [completed]
     branches: [main]
-    paths:
-      - 'content/blog/**'
   # A new post waits 24 hours after its publishDate (scripts/substack/hold.py);
   # this hourly run sends it once that hold is over. Edits to posts already on
-  # Substack go out on the push, and never email.
+  # Substack go out after the deploy, and never email.
   schedule:
     - cron: '25 * * * *'
   workflow_dispatch:
@@ -27,6 +29,7 @@ concurrency:
 permissions:
   contents: write
   id-token: write
+  actions: read
 
 env:
   SUBSTACK_URL: https://chiprarau.substack.com
@@ -34,6 +37,7 @@ env:
 jobs:
   sync:
     name: Sync to Substack
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: [self-hosted, chipmac]
 
     steps:
@@ -44,6 +48,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main
+          fetch-depth: 0
 
       # chips-mac is a shared machine: azure/login's cleanup runs against
       # AZURE_CONFIG_DIR, and if that is the default ~/.azure it logs Chip
@@ -90,11 +95,32 @@ jobs:
       - name: Install dependencies
         run: pip3 install -r scripts/substack/requirements.txt
 
-      - name: Hold tests
+      - name: Substack sync tests
         run: python3 -m unittest discover -s scripts/substack -p 'test_*.py'
+
+      # Substack copies each image from ciprianrarau.com, so it syncs only what
+      # the site already serves: the last commit that changed the site (the
+      # bot's state commits never deploy) must have a successful deploy. If it
+      # is still deploying, the run after that deploy does the sync.
+      - name: Check the site serves this content
+        id: deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHA=$(bash scripts/substack/site-commit.sh)
+          CONCLUSION=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?head_sha=$SHA&per_page=1" \
+            | python3 -c 'import json,sys; r=json.load(sys.stdin)["workflow_runs"]; print(r[0]["conclusion"] or r[0]["status"] if r else "none")')
+          if [ "$CONCLUSION" = "success" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Site deploy for $SHA is '$CONCLUSION', not live yet. The sync after that deploy will run."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run Substack sync
         id: sync
+        if: steps.deployed.outputs.ready == 'true'
         env:
           POST: ${{ github.event.inputs.post }}
         run: |
@@ -103,9 +129,9 @@ jobs:
           RC=${PIPESTATUS[0]}
           set -e
           if [ $RC -ne 0 ]; then
-            if grep -qiE "Just a moment|cloudflare|challenge" /tmp/sync.log; then
+            if grep -qiE "Just a moment|challenge-platform|cf-chl" /tmp/sync.log; then
               echo "failure_reason=cloudflare" >> "$GITHUB_OUTPUT"
-            elif grep -qiE "401|403|unauthoriz|forbidden" /tmp/sync.log; then
+            elif grep -qE "HTTP 40[13]\b" /tmp/sync.log; then
               echo "failure_reason=substack-cookie" >> "$GITHUB_OUTPUT"
             elif grep -qiE "Subtitle is too long" /tmp/sync.log; then
               echo "failure_reason=subtitle" >> "$GITHUB_OUTPUT"
@@ -115,7 +141,11 @@ jobs:
             exit $RC
           fi
 
+      # Also after a failed sync: posts created before the failure are already
+      # on Substack and emailed, and their ids must be kept or the next run
+      # would create and email them again.
       - name: Commit updated sync state
+        if: always() && steps.sync.outcome != 'skipped'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -133,7 +163,7 @@ jobs:
         if: failure()
         env:
           REASON: ${{ steps.azlogin.outcome == 'failure' && 'oidc' || steps.cookie.outputs.failure_reason || steps.sync.outputs.failure_reason }}
-          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_MSG: ${{ github.event.head_commit.message || github.event.workflow_run.head_commit.message }}
           ACTOR: ${{ github.actor }}
         run: |
           python3 - <<'PY'

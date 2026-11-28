@@ -47,8 +47,15 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
-      - name: Substack hold tests
-        run: python3 -m unittest discover -s scripts/substack -p 'test_*.py'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Substack sync tests
+        run: |
+          pip3 install -r scripts/substack/requirements.txt
+          python3 -m unittest discover -s scripts/substack -p 'test_*.py'
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4

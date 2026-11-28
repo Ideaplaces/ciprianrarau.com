@@ -45,6 +45,7 @@ import yaml
 from urllib.parse import urlparse, urljoin
 
 from hold import select_posts_to_sync
+from payloads import update_payload
 
 # Blog posts directory (relative to this script)
 SCRIPT_DIR = Path(__file__).parent
@@ -444,21 +445,13 @@ class SubstackClient:
         fix_image_dimensions(body_json)
         draft_body = json.dumps(body_json)
 
-        update_payload = {
-            "draft_title": post["title"],
-            "draft_subtitle": post["subtitle"],
-            "draft_body": draft_body,
-            "editor_v2": True,
-        }
+        payload = update_payload(post, draft_body)
 
-        if post.get("publish_date"):
-            update_payload["post_date"] = post["publish_date"]
-
-        resp = self.session.put(f"{self.pub_base}/drafts/{draft_id}", json=update_payload)
+        resp = self.session.put(f"{self.pub_base}/drafts/{draft_id}", json=payload)
         if resp.status_code == 429:
             print(f"    Rate limited on update, waiting 15s...")
             time.sleep(15)
-            resp = self.session.put(f"{self.pub_base}/drafts/{draft_id}", json=update_payload)
+            resp = self.session.put(f"{self.pub_base}/drafts/{draft_id}", json=payload)
         if resp.status_code != 200:
             raise RuntimeError(f"Failed to update post {draft_id}: {resp.status_code} {resp.text[:500]}")
 
@@ -546,6 +539,7 @@ def main():
     client = SubstackClient(substack_cookie, substack_url)
 
     # Sync each post (with delay to avoid rate limiting)
+    failed = []
     for i, post in enumerate(posts_to_sync):
         if i > 0:
             print("  Waiting 5s before next post...")
@@ -573,9 +567,15 @@ def main():
             print(f"  ERROR syncing {post['slug']}: {e}")
             import traceback
             traceback.print_exc()
+            failed.append(post["slug"])
             continue
 
-    print(f"\nDone! Synced {len(posts_to_sync)} posts.")
+    print(f"\nDone! Synced {len(posts_to_sync) - len(failed)} of {len(posts_to_sync)} posts.")
+    if failed:
+        # A post that did not sync fails the run, so the Discord alert fires
+        # instead of the job going green and retrying silently every hour.
+        print(f"FAILED: {', '.join(failed)}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -93,12 +93,13 @@ Body in plain markdown. Code fences, GFM tables, mermaid PNG references all
 work. Do NOT use raw `<jsx>` — the renderer is markdown, not MDX.
 ```
 
-The Substack sync workflow at `.github/workflows/substack-sync.yml` watches `content/blog/**` and also supports manual runs via `workflow_dispatch`.
+The Substack sync workflow at `.github/workflows/substack-sync.yml` runs after every successful deploy and hourly, and also supports manual runs via `workflow_dispatch`.
 
 ### Substack sync operations (as of 2026-08-31)
 
 - **It is automatic again.** The `chips-mac` runner was re-registered on Chip's new Mac on
-  2026-08-31, so a push touching `content/blog/**` syncs to Substack on its own, and an hourly
+  2026-08-31, so every successful deploy of `main` syncs to Substack on its own (after the deploy, so
+  Substack can copy the new images from the live site), and an hourly
   run publishes a new post once its 24 hour hold is over (see the newsletter section). The
   hourly run needs that Mac on; if it is off, the post goes out at the first run after. Nothing needs
   to be run by hand in the normal case. Runbook:
@@ -209,7 +210,7 @@ newsletter anymore; it remains only behind the contact form.
   it; `newsletter.yml` (hourly at :20 UTC) and `substack-sync.yml` (hourly at
   :25) send it once the hold is over. To send one post now, run either
   workflow by hand with its `slug` / `post` input. Edits to a post already on
-  Substack still sync on push and never email.
+  Substack still sync after the deploy and never email.
 - **Sending**: `scripts/newsletter/send-post.mjs`. `newsletter.yml` runs
   `--auto` hourly (no longer from the deploy, where a follow-up push could
   cancel it mid-send): it announces published posts
