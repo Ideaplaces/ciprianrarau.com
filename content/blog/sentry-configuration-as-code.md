@@ -115,7 +115,7 @@ flowchart TB
     class AlertsProd,AlertsStaging,Support slackbox
 ```
 
-![Diagram 1](/images/diagrams/sentry-configuration-as-code-diagram-e8dc6ef9.png?v=e01b41f3)
+![Diagram 1](/images/diagrams/sentry-configuration-as-code-diagram-e8dc6ef9.png?v=3b1e4e6c)
 
 Two halves. The left half (config as code) is how I declare and apply Sentry settings. The right half (GCP plus the AI summarizer) is where the events actually get analyzed once Sentry has captured them.
 

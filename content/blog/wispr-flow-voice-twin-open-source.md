@@ -125,7 +125,7 @@ flowchart TB
     class MCPS,CLAUDE mcpcls
 ```
 
-![Diagram 1](/images/diagrams/wispr-flow-voice-twin-open-source-diagram-791f09e6.png?v=e01b41f3)
+![Diagram 1](/images/diagrams/wispr-flow-voice-twin-open-source-diagram-791f09e6.png?v=3b1e4e6c)
 
 ## What happens when I ask for a draft
 
@@ -152,7 +152,7 @@ sequenceDiagram
     Twin-->>User: final draft + the retrieved dictations<br/>so I can spot anything that drifted
 ```
 
-![Diagram 2](/images/diagrams/wispr-flow-voice-twin-open-source-diagram-dae6fa56.png?v=e01b41f3)
+![Diagram 2](/images/diagrams/wispr-flow-voice-twin-open-source-diagram-dae6fa56.png?v=3b1e4e6c)
 
 That last hop matters. Every draft comes back with the dictations the model used as voice reference, so I can see what the system actually leaned on. The twin is a tone guide, not a fact source. The cadence is from the corpus; the facts are from the conversation I'm having right now.
 

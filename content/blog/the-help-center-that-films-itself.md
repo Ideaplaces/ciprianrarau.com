@@ -76,7 +76,7 @@ flowchart LR
     R --> P2["Film attached to the page, per language"]
 ```
 
-![Diagram 1](/images/diagrams/the-help-center-that-films-itself-diagram-c1a59dc0.png?v=e01b41f3)
+![Diagram 1](/images/diagrams/the-help-center-that-films-itself-diagram-c1a59dc0.png?v=3b1e4e6c)
 
 Languages multiply for almost nothing. The films exist in English and Spanish today: same script,
 translated through the same agent, re-voiced, and the entire film re-times itself around the new

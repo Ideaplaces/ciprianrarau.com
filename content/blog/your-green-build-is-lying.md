@@ -157,7 +157,7 @@ flowchart TB
     style F fill:#A45C36,color:#fff
 ```
 
-![Diagram 1](/images/diagrams/your-green-build-is-lying-diagram-706d6d7b.png?v=e01b41f3)
+![Diagram 1](/images/diagrams/your-green-build-is-lying-diagram-706d6d7b.png?v=3b1e4e6c)
 
 Types first, because they eliminate categories. Checks for what types cannot express. A ratchet
 underneath, because a check only protects the surfaces you have already finished, and the unfinished

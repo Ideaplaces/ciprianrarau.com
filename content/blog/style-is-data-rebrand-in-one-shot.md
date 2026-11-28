@@ -77,7 +77,7 @@ flowchart LR
     L["Brand lab, real screens"] -.->|candidates as URLs| T
 ```
 
-![Diagram 1](/images/diagrams/style-is-data-rebrand-in-one-shot-diagram-b09cb157.png?v=e01b41f3)
+![Diagram 1](/images/diagrams/style-is-data-rebrand-in-one-shot-diagram-b09cb157.png?v=3b1e4e6c)
 
 ## The feedback that mattered
 

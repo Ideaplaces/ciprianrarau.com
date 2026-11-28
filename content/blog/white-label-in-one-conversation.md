@@ -47,7 +47,7 @@ flowchart LR
     D --> F
 ```
 
-![Diagram 1](/images/diagrams/white-label-in-one-conversation-diagram-046b85fd.png?v=e01b41f3)
+![Diagram 1](/images/diagrams/white-label-in-one-conversation-diagram-046b85fd.png?v=3b1e4e6c)
 
 The session follows the same philosophy. One cookie, scoped to the parent domain, valid on every subdomain at once. Signing in on the main domain looks up your company and simply *navigates* you home; switching companies switches the subdomain with it. There is no cross-host handoff machinery because the design made it unnecessary.
 

@@ -64,7 +64,7 @@ flowchart LR
     E --> A
 ```
 
-![Diagram 1](/images/diagrams/the-machine-is-becoming-me-diagram-ec65f5f4.png?v=e01b41f3)
+![Diagram 1](/images/diagrams/the-machine-is-becoming-me-diagram-ec65f5f4.png?v=3b1e4e6c)
 
 Every loop through that cycle makes the next loop better. A lesson learned in one session becomes a rule every future session follows. A phrase I use often becomes cadence the machine can pull up. A production incident becomes a precheck that costs zero tokens on quiet days. The machine compounds, the way a codebase compounds, because that is what it is: the business, and more and more the way I think about the business, replaced with code.
 

@@ -557,6 +557,8 @@ function updateFrontmatterImage(content, firstDiagramPath) {
   return frontmatterStart + updatedFrontmatter + frontmatterEnd + content.substring(frontmatterMatch[0].length)
 }
 
+const renderFailures = []
+
 function processMarkdownFile(filePath) {
   console.log(`\n📄 Processing: ${path.basename(filePath)}`)
 
@@ -606,6 +608,9 @@ function processMarkdownFile(filePath) {
 
     if (shouldGenerate) {
       imageGenerated = convertMermaidToImage(matchData.mermaidCode, imagePath, authorFooterPath)
+      if (!imageGenerated) {
+        renderFailures.push(`${path.basename(filePath)} diagram ${diagramNumber}`)
+      }
       if (imageGenerated) {
         const reason = FORCE_REGENERATE ? 'force regenerated' : 'generated new'
         console.log(`  📊 ${reason} diagram ${diagramCount} (hash: ${contentHash})`)
@@ -694,6 +699,14 @@ function main() {
     totalDiagrams += processMarkdownFile(filePath)
   })
 
+  if (renderFailures.length > 0) {
+    // A diagram that does not render must stop the push: the post would
+    // otherwise go out with a broken or missing diagram.
+    console.error(`\n❌ ${renderFailures.length} diagram(s) failed to render, fix the Mermaid source:`)
+    renderFailures.forEach((f) => console.error(`   ${f}`))
+    process.exit(1)
+  }
+
   console.log(`\n🎉 Processing complete!`)
   console.log(`   📊 Total diagrams processed: ${totalDiagrams}`)
   console.log(`   📁 Images saved to: ${path.relative(process.cwd(), IMAGES_DIR)}`)
@@ -703,4 +716,4 @@ if (require.main === module) {
   main()
 }
 
-module.exports = { processMarkdownFile, convertMermaidToImage }
+module.exports = { processMarkdownFile, convertMermaidToImage, generateContentHash }

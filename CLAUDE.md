@@ -142,6 +142,19 @@ The Substack sync workflow at `.github/workflows/substack-sync.yml` runs after e
 
 Mermaid diagrams in posts use pre-rendered PNGs from `public/images/diagrams/`. To re-process diagrams, run `npm run process-mermaid` (`scripts/process-mermaid-diagrams.cjs`).
 
+**A broken diagram cannot ship (Chip, 2026-11-28).** `npm run process-mermaid` exits 1 when any
+diagram fails to render, so the pre-push hook stops the push. On every deploy,
+`tests/unit/blog-diagrams.test.ts` (rules in `scripts/check-diagrams.mjs`, which reads each post with the site's own Markdown parser) fails the build unless
+every ```` ```mermaid ```` block is closed and followed, after a blank line, by its own
+`![Diagram N](...)` image rendered from its current source, that PNG exists, and every other
+`/images/...` path a post uses is on disk (Markdown images, reference definitions, `<img src>`,
+the frontmatter image). A mermaid block written any other way (`~~~`, indented, a title after the
+language) fails it too, because the site would drop it without drawing it. The Substack sync
+ignores the diagram `?v=` cache-buster when deciding what changed, so after a render change that
+alters the pictures themselves, refresh Substack with `sync.py --force` (all posts) or `sync.py --post <slug> --force` (one). The pre-push hook lives in `.git/hooks` and is not in
+the repo, so the deploy test is the guarantee. A proof image must not look like a failure either:
+no screenshot ending in a red ERROR line where a reader expects a diagram.
+
 ### Voice Guidelines
 
 The blog should feel like coffee with a senior technical leader who has battle scars and shares them. Five qualities:

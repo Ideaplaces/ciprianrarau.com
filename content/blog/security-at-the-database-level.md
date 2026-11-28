@@ -65,7 +65,7 @@ flowchart TB
     DB -->|"4. checks every row against it"| R
 ```
 
-![Diagram 1](/images/diagrams/security-at-the-database-level-diagram-59271b21.png?v=e01b41f3)
+![Diagram 1](/images/diagrams/security-at-the-database-level-diagram-59271b21.png?v=3b1e4e6c)
 
 ## The app can't go around it
 
