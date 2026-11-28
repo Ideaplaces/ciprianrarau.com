@@ -1,133 +1,133 @@
 {
   "posts": {
     "claude-md-over-skills-simple-ai-configuration": {
-      "hash": "9fecf6ca054c096f",
+      "hash": "5c8c1fe28dd050ad",
       "draft_id": 188896743,
       "title": "Why I Use One File Instead of Twelve: CLAUDE.md Over Skills",
       "synced_at": "2026-02-23T12:00:00+00:00"
     },
     "appstore-webhooks-automated-release-notes": {
-      "hash": "2178df2d06894b59",
+      "hash": "d29848f0639c5f74",
       "draft_id": 189125251,
       "title": "Release on Autopilot: From Code Push to Forced App Update, Zero Human Steps",
       "synced_at": "2026-04-07T12:00:00+00:00"
     },
     "cloud-billing-observability-every-dollar-tracked": {
-      "hash": "3ecf52250ebc59fa",
+      "hash": "f0548b33e8b42abc",
       "draft_id": 189125253,
       "title": "Cloud Billing Observability: How I Track Every Dollar Across Three Environments",
       "synced_at": "2026-02-16T12:00:00+00:00"
     },
     "the-first-thing-i-set-up-data-warehouse": {
-      "hash": "5a9e13877724a9cd",
+      "hash": "11f342b954723b3c",
       "draft_id": 189126206,
       "title": "The First Thing I Set Up at Every Company: A Data Warehouse",
       "synced_at": "2026-02-09T12:00:00+00:00"
     },
     "meta-repository-pattern": {
-      "hash": "e0828ee583ec5fe2",
+      "hash": "7299017e4502e996",
       "draft_id": 189129254,
       "title": "The Meta Repository Pattern: One Folder to Rule Them All",
       "synced_at": "2026-01-12T12:00:00+00:00"
     },
     "ai-powered-alert-summarizer": {
-      "hash": "667a0e1278e5d3cf",
+      "hash": "5fcccb08869b21e1",
       "draft_id": 189129645,
       "title": "AI-Powered Alert Summarizer: Claude Reads My Logs So I Don't Have To",
       "synced_at": "2026-01-26T12:00:00+00:00"
     },
     "ai-reads-my-specs": {
-      "hash": "648c79679d2bcea2",
+      "hash": "ecfc5df5bdd53c8d",
       "draft_id": 189129649,
       "title": "AI Reads My Specs: Structured Development, Not Vibe Coding",
       "synced_at": "2025-11-24T12:00:00+00:00"
     },
     "aws-to-azure-migration": {
-      "hash": "11babac17886bf51",
+      "hash": "9c59220cc70eba21",
       "draft_id": 189129651,
       "title": "Migrating from AWS to Azure: A Zero-Downtime Philosophy",
       "synced_at": "2025-12-01T12:00:00+00:00"
     },
     "company-docs-dna-of-the-business": {
-      "hash": "d88188bf0500b44c",
+      "hash": "9535cac1c8aa4b1e",
       "draft_id": 189129652,
       "title": "Company Docs: The DNA of Every Business I Touch",
       "synced_at": "2026-01-05T12:00:00+00:00"
     },
     "devops-across-clouds-production-first": {
-      "hash": "9d213fe8c24110dc",
+      "hash": "39f341a07e7a15cb",
       "draft_id": 189129656,
       "title": "DevOps Across All Clouds: Why I'm Building Infrastructure for Every Startup",
       "synced_at": "2025-11-10T12:00:00+00:00"
     },
     "github-monday-integration": {
-      "hash": "e7353f252be7afdf",
+      "hash": "6461f3e966799b75",
       "draft_id": 189129658,
       "title": "GitHub Meets Monday.com: Zero-Effort Task Tracking Through Git Commits",
       "synced_at": "2025-12-29T12:00:00+00:00"
     },
     "google-workspace-as-code": {
-      "hash": "96a2391596575f72",
+      "hash": "e5d8fa4b45bc21bf",
       "draft_id": 189129661,
       "title": "Google Workspace as Code: Managing Users, Groups, and Aliases with Terraform",
       "synced_at": "2025-12-08T12:00:00+00:00"
     },
     "production-first-mindset-evolution": {
-      "hash": "995fcb484770b95c",
+      "hash": "f97cc4b7edadb28b",
       "draft_id": 189129662,
       "title": "From Zero to a Thousand Clients: Why I Deploy to Production Every Day",
       "synced_at": "2025-11-03T12:00:00+00:00"
     },
     "sentry-configuration-as-code": {
-      "hash": "5e8a499955ff7538",
+      "hash": "e82fa1751b3b8be9",
       "draft_id": 189129664,
       "title": "Sentry Is a Source, Not Where I Live: Config as Code, AI-Summarized Alerts",
       "synced_at": "2026-05-03T18:30:00+00:00"
     },
     "slack-configuration-as-code": {
-      "hash": "7f42ee55d51a3f87",
+      "hash": "ece4f473fa41dd0b",
       "draft_id": 189129666,
       "title": "Slack Configuration as Code: Role-Based Channel Access Without the Clicking",
       "synced_at": "2026-02-02T12:00:00+00:00"
     },
     "specs-as-single-source-of-truth": {
-      "hash": "878aff6c0fdc069e",
+      "hash": "f010a29d3456e7a5",
       "draft_id": 189129668,
       "title": "Specs as the Single Source of Truth: How I Write Once and Generate Everywhere",
       "synced_at": "2025-12-22T12:00:00+00:00"
     },
     "technology-complexity-race": {
-      "hash": "2a306af0f8ba685f",
+      "hash": "059883fbdb222ce3",
       "draft_id": 189129670,
       "title": "AI as an Extension of Myself: When Technology Complexity Outpaces Human Understanding",
       "synced_at": "2025-11-17T12:00:00+00:00"
     },
     "voice-analytics-revolution": {
-      "hash": "5a56c28a6fd03b66",
+      "hash": "a977dc705472a339",
       "draft_id": 189129672,
       "title": "Voice Analytics Revolution: When Machines Finally Understand Human Speech",
       "synced_at": "2026-05-01T12:00:00+00:00"
     },
     "cloud-dev-machine-no-laptop-required": {
-      "hash": "2174d3d5d7d70e41",
+      "hash": "dfdf6e96e5c9c570",
       "draft_id": 189563770,
       "title": "My Entire Development Runs in the Cloud. No Laptop Required.",
       "synced_at": "2026-03-01T16:00:00+00:00"
     },
     "substack-auto-sync-from-markdown-to-newsletter": {
-      "hash": "24376812faf3d44c",
+      "hash": "00f597a9c729823d",
       "draft_id": 189585990,
       "title": "Every Blog Post I Write Automatically Publishes to Substack",
       "synced_at": "2026-03-01T20:00:00+00:00"
     },
     "spec-driven-design-system-evolution": {
-      "hash": "ea4ba608b146fd6d",
+      "hash": "8e195b2c041276ef",
       "draft_id": 191630010,
       "title": "How I Turned a Color Palette Generator Into a Professional Design System in One Session",
       "synced_at": "2026-03-20T22:00:00+00:00"
     },
     "design-system-lego-blocks": {
-      "hash": "52c0393feaccadf7",
+      "hash": "abf3710858439453",
       "draft_id": 192140165,
       "title": "Design Systems as Lego Blocks: How I Built a Complete UI Library in One Session",
       "synced_at": "2026-03-25T12:00:00+00:00"
@@ -157,19 +157,19 @@
       "synced_at": "2026-05-03T12:00:00+00:00"
     },
     "style-is-data-rebrand-in-one-shot": {
-      "hash": "7c2187f0c379aa72",
+      "hash": "435d0a44083e6a74",
       "draft_id": 213488723,
       "title": "Style Is Data: I Rebranded an Entire Product in One Shot",
       "synced_at": "2026-08-31T12:00:00+00:00"
     },
     "the-help-center-that-films-itself": {
-      "hash": "33d8bfc20abd3ce0",
+      "hash": "f7937ff9ede9fffa",
       "draft_id": 213552235,
       "title": "The Help Center That Films Itself",
       "synced_at": "2026-08-31T14:00:00+00:00"
     },
     "your-green-build-is-lying": {
-      "hash": "924e3cb54d13b228",
+      "hash": "a002f4ecc00132ab",
       "draft_id": 213647566,
       "title": "Your Green Build Is Lying To You",
       "synced_at": "2026-08-12T09:00:00+00:00"
@@ -181,25 +181,25 @@
       "synced_at": "2026-07-28T16:00:00+00:00"
     },
     "the-agents-finished-nobody-noticed": {
-      "hash": "2d737f06ec901e23",
+      "hash": "76b025b07076add5",
       "draft_id": 213649463,
       "title": "The Agents Finished. Nobody Noticed.",
       "synced_at": "2026-08-19T09:00:00+00:00"
     },
     "white-label-in-one-conversation": {
-      "hash": "c7408a537b093c73",
+      "hash": "2f13b60819704636",
       "draft_id": 213649477,
       "title": "White Label in One Conversation",
       "synced_at": "2026-09-01T09:00:00+00:00"
     },
     "wispr-flow-voice-twin-open-source": {
-      "hash": "7ae266c457fbc1db",
+      "hash": "e5872d848f8b01dd",
       "draft_id": 213649488,
       "title": "I Open Sourced My Voice Twin: A Year of Wispr Flow as a Graph I Can Wander",
       "synced_at": "2026-05-03T18:00:00+00:00"
     },
     "security-at-the-database-level": {
-      "hash": "1bfa1a97368a3051",
+      "hash": "9a28a132a9116ace",
       "draft_id": 226953236,
       "title": "In TourCockpit, the Database Decides Who Sees What",
       "synced_at": "2026-11-28T20:15:00+00:00"

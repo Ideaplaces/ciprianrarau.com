@@ -51,5 +51,18 @@ class UpdateRequest(unittest.TestCase):
         self.assertEqual(sent["draft_title"], "T")
 
 
+class ContentHash(unittest.TestCase):
+    def test_diagram_cache_buster_is_not_an_edit(self):
+        before = "![Diagram 1](/images/diagrams/p-diagram-1.png?v=e01b41f3)"
+        after = "![Diagram 1](/images/diagrams/p-diagram-1.png?v=3b1e4e6c)"
+        self.assertEqual(sync.content_hash({}, before), sync.content_hash({}, after))
+
+    def test_other_links_keep_their_query(self):
+        self.assertNotEqual(sync.content_hash({}, "[r](/release?v=abc)"), sync.content_hash({}, "[r](/release?v=def)"))
+
+    def test_a_real_edit_changes_the_hash(self):
+        self.assertNotEqual(sync.content_hash({}, "one"), sync.content_hash({}, "two"))
+
+
 if __name__ == "__main__":
     unittest.main()

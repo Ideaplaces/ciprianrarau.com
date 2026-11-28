@@ -155,11 +155,15 @@ def build_post_slug(filename: str) -> str:
 
 
 def content_hash(frontmatter: dict, body: str) -> str:
-    """Generate a hash of the post content to detect changes."""
+    """Generate a hash of the post content to detect changes.
+
+    The diagram cache-buster (?v=<render script hash>) changes on every post
+    when the render script changes; it is not an edit, so it is left out.
+    """
     hashable = json.dumps({
         "title": frontmatter.get("title", ""),
         "excerpt": frontmatter.get("excerpt", ""),
-        "body": body,
+        "body": re.sub(r"(/images/diagrams/[^)?\s]+)\?v=[a-f0-9]+\)", r"\1)", body),
     }, sort_keys=True)
     return hashlib.sha256(hashable.encode()).hexdigest()[:16]
 
