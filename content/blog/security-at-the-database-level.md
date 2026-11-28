@@ -32,7 +32,7 @@ the bookings of another tour company.
 I wanted to guarantee that nobody will access the wrong information, and the lowest level I could
 think of was the database itself.
 
-![The TourCockpit database, asked as the app with no company set, with company A set, then asked for company B's rows and to write one: 0 rows, 268 rows of one company, 0 rows, refused](/images/blog/security-at-the-database-level/refused.jpg)
+![The TourCockpit database queried with the app's own database user: no company set, 0 bookings. Company A set, 268 bookings, all of one company. Asking for company B, 0. Moving a booking into company B, refused by Postgres](/images/blog/security-at-the-database-level/refused.jpg)
 
 Here I talk to a local copy of the database directly, with the same user the app connects with. No
 company set, it shows nothing. Company A set, it shows only company A. Ask for company B and you get
