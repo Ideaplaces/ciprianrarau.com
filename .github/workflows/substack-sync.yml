@@ -5,11 +5,24 @@ on:
     branches: [main]
     paths:
       - 'content/blog/**'
+  # A new post waits 24 hours after its publishDate (scripts/substack/hold.py);
+  # this hourly run sends it once that hold is over. Edits to posts already on
+  # Substack go out on the push, and never email.
+  schedule:
+    - cron: '25 * * * *'
   workflow_dispatch:
+    inputs:
+      post:
+        description: 'Send this post now, skipping the 24 hour hold'
+        required: false
 
 concurrency:
-  group: substack-sync-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a run in progress: one cut off after Substack created the post
+  # but before the state file was committed would publish it a second time.
+  # A manual "send this post now" gets its own group so a waiting hourly run
+  # can never replace it.
+  group: substack-sync-${{ github.event_name == 'workflow_dispatch' && 'manual' || 'auto' }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -24,8 +37,13 @@ jobs:
     runs-on: [self-hosted, chipmac]
 
     steps:
+      # The tip of main, not the commit that triggered the run: a run that
+      # waited for the Mac must see the state file and the post as they are
+      # now, or it would create a post again or send an older version.
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          ref: main
 
       # chips-mac is a shared machine: azure/login's cleanup runs against
       # AZURE_CONFIG_DIR, and if that is the default ~/.azure it logs Chip
@@ -72,11 +90,16 @@ jobs:
       - name: Install dependencies
         run: pip3 install -r scripts/substack/requirements.txt
 
+      - name: Hold tests
+        run: python3 -m unittest discover -s scripts/substack -p 'test_*.py'
+
       - name: Run Substack sync
         id: sync
+        env:
+          POST: ${{ github.event.inputs.post }}
         run: |
           set +e
-          python3 scripts/substack/sync.py 2>&1 | tee /tmp/sync.log
+          python3 scripts/substack/sync.py ${POST:+--post "$POST"} 2>&1 | tee /tmp/sync.log
           RC=${PIPESTATUS[0]}
           set -e
           if [ $RC -ne 0 ]; then

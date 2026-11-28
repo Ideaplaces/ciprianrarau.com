@@ -3,10 +3,10 @@
 Substack Sync - Automatically publish and update ciprianrarau.com blog posts on Substack.
 
 Usage:
-    # Sync all posts (create new, update changed)
+    # Sync all posts (update changed; a new post waits 24h after its publishDate)
     python sync.py
 
-    # Sync a specific post
+    # Sync a specific post, sending a new one right away
     python sync.py --post meta-repository-pattern
 
     # Dry run (show what would happen without publishing)
@@ -36,12 +36,15 @@ import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
 import requests
 import yaml
 from urllib.parse import urlparse, urljoin
+
+from hold import select_posts_to_sync
 
 # Blog posts directory (relative to this script)
 SCRIPT_DIR = Path(__file__).parent
@@ -505,11 +508,9 @@ def main():
             print(f"Post '{args.post}' not found")
             sys.exit(1)
 
-    posts_to_sync = []
-    for post in posts:
-        synced = state["posts"].get(post["slug"], {})
-        if args.force or synced.get("hash") != post["hash"]:
-            posts_to_sync.append(post)
+    posts_to_sync = select_posts_to_sync(
+        posts, state, datetime.now(timezone.utc), force=args.force, only_slug=args.post
+    )
 
     if not posts_to_sync:
         print("All posts are up to date. Nothing to sync.")

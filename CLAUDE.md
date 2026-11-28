@@ -98,7 +98,9 @@ The Substack sync workflow at `.github/workflows/substack-sync.yml` watches `con
 ### Substack sync operations (as of 2026-08-31)
 
 - **It is automatic again.** The `chips-mac` runner was re-registered on Chip's new Mac on
-  2026-08-31, so a push touching `content/blog/**` syncs to Substack on its own. Nothing needs
+  2026-08-31, so a push touching `content/blog/**` syncs to Substack on its own, and an hourly
+  run publishes a new post once its 24 hour hold is over (see the newsletter section). The
+  hourly run needs that Mac on; if it is off, the post goes out at the first run after. Nothing needs
   to be run by hand in the normal case. Runbook:
   `ideaplaces-devops/github-actions-runners/README.md`.
 - **Subtitle limit: 255 characters.** Substack rejects a longer `draft_subtitle` with
@@ -200,9 +202,18 @@ newsletter anymore; it remains only behind the contact form.
   flips status, never deletes: the row is also the suppression record.
 - **`sends` table**: the announcement ledger. A post whose slug is in it is
   never emailed again. All pre-newsletter posts were seeded on 2026-09-01.
-- **Sending**: `scripts/newsletter/send-post.mjs`. The deploy workflow runs
-  `--auto` after every deploy: it announces published posts (publishDate in
-  the last 14 days) that are not in the ledger, to both lists deduped, one
+- **24 hour hold (Chip, 2026-11-28)**: a new post is live on the site at
+  once, but goes to the newsletter and to Substack only 24 hours after its
+  `publishDate`, so it can still be edited and the latest version is what
+  goes out. `scripts/newsletter/due.mjs` and `scripts/substack/hold.py` hold
+  it; `newsletter.yml` (hourly at :20 UTC) and `substack-sync.yml` (hourly at
+  :25) send it once the hold is over. To send one post now, run either
+  workflow by hand with its `slug` / `post` input. Edits to a post already on
+  Substack still sync on push and never email.
+- **Sending**: `scripts/newsletter/send-post.mjs`. `newsletter.yml` runs
+  `--auto` hourly (no longer from the deploy, where a follow-up push could
+  cancel it mid-send): it announces published posts
+  (publishDate between 14 days and 24 hours ago) that are not in the ledger, to both lists deduped, one
   personalized email per recipient with an HMAC unsubscribe link
   (`/unsubscribe?token=...`) and RFC 8058 one-click headers. Test with
   `--slug <slug> --to you@example.com` (no ledger write) or `--dry-run`

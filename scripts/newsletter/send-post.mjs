@@ -8,10 +8,12 @@
  * Recipients come from the `subscribers` table (both lists, deduped).
  * The `sends` table is the ledger: a post already in it is never sent
  * again, which is what makes running `--auto` on every deploy safe.
+ * `--auto` holds a post for 24 hours after its publishDate (due.mjs), so it
+ * can still be edited; the hourly newsletter workflow sends it after that.
  *
  * Usage:
- *   npx tsx scripts/newsletter/send-post.mjs --auto            # announce new posts (deploy hook)
- *   npx tsx scripts/newsletter/send-post.mjs --slug my-post    # announce one post
+ *   npx tsx scripts/newsletter/send-post.mjs --auto            # announce posts 24h old (deploy + hourly)
+ *   npx tsx scripts/newsletter/send-post.mjs --slug my-post    # announce one post now
  *   npx tsx scripts/newsletter/send-post.mjs --slug my-post --to a@b.com   # test send, no ledger
  *   npx tsx scripts/newsletter/send-post.mjs --seed            # mark all published posts as sent
  *   npx tsx scripts/newsletter/send-post.mjs --auto --dry-run  # print what would happen
@@ -27,11 +29,11 @@ import { TableClient } from '@azure/data-tables';
 import { EmailClient } from '@azure/communication-email';
 import { unsubscribeToken } from './token.mjs';
 import { renderNewPostEmail } from './render-email.tsx';
+import { dueForAnnouncement } from './due.mjs';
 
 const SITE = 'https://ciprianrarau.com';
 const FROM = 'chip@ciprianrarau.com';
 const LISTS = ['ciprianrarau', 'ideaplaces'];
-const AUTO_WINDOW_DAYS = 14;
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog');
 
 // ---------- args ----------
@@ -264,13 +266,7 @@ async function main() {
   }
 
   if (mode.auto) {
-    const done = await sentSlugs();
-    const windowStart = Date.now() - AUTO_WINDOW_DAYS * 24 * 60 * 60 * 1000;
-    const candidates = posts.filter(
-      (p) =>
-        !done.has(p.slug) &&
-        new Date(p.frontmatter.publishDate).getTime() >= windowStart,
-    );
+    const candidates = dueForAnnouncement(posts, await sentSlugs());
     if (candidates.length === 0) {
       console.log('No new posts to announce.');
       return;

@@ -47,6 +47,9 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
+      - name: Substack hold tests
+        run: python3 -m unittest discover -s scripts/substack -p 'test_*.py'
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
@@ -137,43 +140,5 @@ jobs:
           bot-token: ${{ secrets.DISCORD_BOT_TOKEN }}
           status: ${{ job.status }}
           title: ciprianrarau.com build failed
-          footer: production | ciprianrarau.com
-          mention: "<@908834861526175844>"
-
-  # Announce newly published posts to the newsletter subscribers. The sends
-  # ledger in Table Storage makes this idempotent: each post is announced
-  # exactly once, so deploys with no new post are quiet no-ops.
-  newsletter:
-    name: Announce new posts
-    needs: build-and-deploy
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Set up Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Send new-post emails
-        run: npx tsx scripts/newsletter/send-post.mjs --auto
-        env:
-          ACS_CONNECTION_STRING: ${{ secrets.ACS_CONNECTION_STRING }}
-          NEWSLETTER_STORAGE_CONNECTION_STRING: ${{ secrets.NEWSLETTER_STORAGE_CONNECTION_STRING }}
-          NEWSLETTER_UNSUBSCRIBE_SECRET: ${{ secrets.NEWSLETTER_UNSUBSCRIBE_SECRET }}
-
-      - name: Discord CI status
-        if: always()
-        uses: Ideaplaces/discord-ci-status@v1
-        with:
-          webhook: ${{ secrets.DISCORD_WEBHOOK_CHIP_LUCA }}
-          bot-token: ${{ secrets.DISCORD_BOT_TOKEN }}
-          status: ${{ job.status }}
-          title: ciprianrarau.com newsletter send failed
           footer: production | ciprianrarau.com
           mention: "<@908834861526175844>"
