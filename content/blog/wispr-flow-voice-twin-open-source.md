@@ -18,6 +18,7 @@ tags:
   - local-first
   - production-first
 contentType: markdown
+sites: [ideaplaces]
 draft: false
 metadata:
   canonical: https://ciprianrarau.com/blog/wispr-flow-voice-twin-open-source

@@ -21,6 +21,7 @@ metadata:
   showTags: true
 transcript: |
   In any business that I'm going into, there is one thing that I'm doing immediately. It's a docs folder - company-docs. Each contains basically the entire knowledge of the business. Not only what it does, but also security, specifications, external integrations. For every company that I'm going into, I'm basically building this knowledge base which becomes a place where AI has the knowledge that actually grows over time. Everything gets documented. This becomes the DNA of the business. Including git branches. A company might have multiple repositories: DevOps, KPIs, mobile, web, backend, databases. This is the place where everything is linked together. The AI uses it significantly more because sometimes I say "I know there is documentation on how this is done. Read everything about this subject and then this is your context." Why now? In the past the amount of text and code to keep up to date was always staying out of touch. But now with LLMs, it becomes not only a place of reflection but also a context at the same time. It's for human communication internally about how the company functions. Now we can actually go the extra mile and document the entire system.
+sites: [ideaplaces]
 ---
 
 ## The First Thing I Build

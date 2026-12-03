@@ -13,6 +13,7 @@ tags:
   - attention
   - open-source
   - systems-design
+sites: [ideaplaces]
 draft: false
 metadata:
   featured: false

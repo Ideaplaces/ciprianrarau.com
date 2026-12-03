@@ -11,6 +11,7 @@ import rehypeSlug from 'rehype-slug';
 import rehypePrism from 'rehype-prism-plus';
 import rehypeStringify from 'rehype-stringify';
 import type { Root } from 'mdast';
+import { HOME, parseSites, rewriteHtmlForSite, type Site } from './blog-sites';
 
 const stripMermaidCodeBlocks: Plugin<[], Root> = () => (tree) => {
   tree.children = tree.children.filter(
@@ -31,6 +32,8 @@ export type PostFrontmatter = {
   substack?: boolean;
   linkedin?: string;
   contentType?: string;
+  /** The other sites this post is on; ciprianrarau.com is implied. See lib/blog-sites.ts. */
+  sites?: Site[];
 };
 
 export type PostMeta = {
@@ -60,6 +63,7 @@ export function normalizeFrontmatter(data: Record<string, unknown>): PostFrontma
     ...data,
     publishDate: asString(data.publishDate),
     ...(data.updateDate !== undefined && { updateDate: asString(data.updateDate) }),
+    sites: parseSites(data.sites),
   } as PostFrontmatter;
 }
 
@@ -95,6 +99,42 @@ export function getPost(slug: string): Post | null {
   const file = files.find((f) => f.replace(/\.mdx?$/, '') === slug);
   if (!file) return null;
   return readPost(file);
+}
+
+export function isOnSite(fm: PostFrontmatter, site: Site): boolean {
+  return (fm.sites ?? []).includes(site);
+}
+
+/** The published posts marked for `site`, newest first. */
+export function postsForSite(site: Site): PostMeta[] {
+  return getAllPosts().filter((p) => isOnSite(p.frontmatter, site));
+}
+
+/** One post as the feeds carry it: metadata, absolute URLs, no body. */
+export function feedItem(p: PostMeta) {
+  const fm = p.frontmatter;
+  return {
+    slug: p.slug,
+    title: fm.title,
+    excerpt: fm.excerpt ?? '',
+    author: fm.author ?? 'Ciprian (Chip) Rarau',
+    publishDate: fm.publishDate,
+    updateDate: fm.updateDate ?? null,
+    category: fm.category ?? null,
+    tags: fm.tags ?? [],
+    image: fm.image ? (fm.image.startsWith('/') ? `${HOME}${fm.image}` : fm.image) : null,
+    readingMinutes: p.readingMinutes,
+    sites: fm.sites ?? [],
+    url: `${HOME}/blog/${p.slug}`,
+  };
+}
+
+export type FeedItem = ReturnType<typeof feedItem>;
+
+/** The post's HTML as `site` shows it: images absolute, links local only to posts also on that site. */
+export async function renderPostHtmlForSite(post: Post, site: Site): Promise<string> {
+  const html = await renderPostHtml(post.content);
+  return rewriteHtmlForSite(html, new Set(postsForSite(site).map((p) => p.slug)));
 }
 
 export function getRecentPosts(limit = 6): PostMeta[] {

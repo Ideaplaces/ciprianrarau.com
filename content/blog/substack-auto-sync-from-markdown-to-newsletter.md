@@ -20,6 +20,7 @@ metadata:
   showTags: true
 transcript: |
   Can you give a bit of a talk here on how I was able to make the integration with Substack? In the same style that I did the other vlogs, you have to explain how I'm doing the Python. How it's being done with GitHub, with the Word Code on my machine. How I'm updating and pushing the blogs, updating based on the CACD. Really, it's end-to-end: as soon as you create them, how they get pushed into Substack automatically like a normal blog.
+sites: [ideaplaces]
 ---
 
 ## I Don't Copy-Paste Blog Posts

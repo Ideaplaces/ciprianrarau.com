@@ -12,6 +12,7 @@ tags:
   - multi-tenant
   - shipping
   - saas
+sites: [ideaplaces]
 draft: false
 metadata:
   featured: false

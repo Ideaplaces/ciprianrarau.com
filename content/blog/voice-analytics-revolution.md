@@ -8,6 +8,7 @@ substack: true
 tags: ["AI","voice-technology","productivity","analytics","python","data-visualization","wispr-flow","superwhisper"]
 image: /images/diagrams/voice-analytics-revolution-diagram-ed3adc54.png
 contentType: markdown
+sites: [ideaplaces]
 draft: false
 transcript: |
   User shared GitHub repository: https://github.com/crarau/superwhisper-analysis

@@ -19,8 +19,6 @@ import {
 // post screenshots are 1200 to 1600px wide and one unconstrained <img>
 // forces the 600px column open and Gmail stops wrapping text.
 
-const SITE = 'https://ciprianrarau.com';
-
 const palette = {
   background: '#F5F4F1',
   card: '#FFFFFF',
@@ -67,6 +65,8 @@ export type NewPostEmailProps = {
   introMarkdown: string;
   postUrl: string;
   unsubscribeUrl: string;
+  /** Where this recipient signed up, in words: "ciprianrarau.com and tourcockpit.com". */
+  subscribedOn: string;
 };
 
 export function NewPostEmail(props: NewPostEmailProps) {
@@ -95,9 +95,7 @@ export function NewPostEmail(props: NewPostEmailProps) {
             </Button>
           </Section>
           <Text style={{ padding: '20px 24px', margin: 0, fontSize: '12px', lineHeight: '1.6', color: palette.muted }}>
-            You&apos;re getting this because you subscribed on{' '}
-            <Link href={SITE} style={{ color: palette.secondary }}>ciprianrarau.com</Link> or{' '}
-            <Link href="https://ideaplaces.com" style={{ color: palette.secondary }}>ideaplaces.com</Link>.
+            You&apos;re getting this because you subscribed on {props.subscribedOn}.
             One email per post, nothing else.
             <br />
             Ciprian Rarau &middot; Montreal, Canada &middot;{' '}

@@ -20,6 +20,7 @@ metadata:
   showTags: true
 transcript: |
   I have set up everything from code this year. I'm even setting up Google Mail from code. Everything is set up from code - users, groups, aliases, the whole workspace configuration lives in Terraform.
+sites: [ideaplaces]
 ---
 
 I manage Google Workspace across multiple organizations, and the manual admin console work was eating my time. Every new hire meant logging into different admin consoles, clicking through the same forms, and hoping I remembered every group and alias. I finally decided to treat it like any other piece of infrastructure and put the whole thing in Terraform.

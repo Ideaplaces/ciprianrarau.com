@@ -8,8 +8,17 @@
 import crypto from 'node:crypto';
 
 export interface UnsubscribePayload {
+  /** One list, or several comma-joined: an address on three lists gets one
+   *  link that removes it from all three. */
   list: string;
   email: string;
+}
+
+export function listsOf(payload: UnsubscribePayload): string[] {
+  return payload.list
+    .split(',')
+    .map((l) => l.trim())
+    .filter(Boolean);
 }
 
 export function signUnsubscribeToken(

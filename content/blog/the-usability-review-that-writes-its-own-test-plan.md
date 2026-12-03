@@ -12,6 +12,7 @@ tags:
   - testing
   - product-analytics
   - automation
+sites: [ideaplaces, tourcockpit]
 draft: false
 metadata:
   featured: true

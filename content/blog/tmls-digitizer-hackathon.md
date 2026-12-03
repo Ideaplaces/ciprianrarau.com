@@ -8,6 +8,7 @@ substack: false
 tags: ["AI", "OCR", "VLM", "hackathon", "shipping", "Toronto", "TMLS"]
 image: /images/blog/tmls-digitizer-pere-noel.png
 contentType: markdown
+sites: [ideaplaces]
 draft: false
 ---
 

@@ -45,6 +45,7 @@ transcript: |
   After working with 10+ startups on infrastructure, I've developed an expertise related to this and I know that the industry needs this badly. I work with all the cloud providers but also I work with Vercel, Railway, Render. I deploy everything through Terraform, lots of bash scripting, I make React Native builds, iOS builds, GitHub CI/CD, I deploy GitHub Pages and more. I host not only B2B like I'm in Enterprise Solutions but also host marketing websites, so it's really all-encompassing.
 
   I'm launching a company, a product, a service called OneOps.cloud. This will be specifically tailored towards startups and early businesses to get their infrastructure in place. This really shows my commitment and my dedication when it comes to DevOps.
+sites: [ideaplaces]
 ---
 
 Working in production is one of the most challenging yet rewarding aspects of DevOps. When something breaks, it's immediately visible. Over the years, I've deployed production infrastructure across AWS, Azure, and Google Cloud for more than 10 startups, and now I'm launching OneOps.cloud to bring enterprise-grade DevOps to every early-stage company.

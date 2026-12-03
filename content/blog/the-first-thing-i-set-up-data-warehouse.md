@@ -23,6 +23,7 @@ metadata:
   showTags: true
 transcript: |
   I wanted to make a blog about data warehouses. Specifically for example for Eli Health I pushed data from different sources - some using Airbyte, some custom code to synchronize databases via API, and some using Terraform to copy data from different locations. All of them so far use BigQuery. Some even use Datastore Stream to synchronize data from Postgres into BigQuery. And by having everything in a single location I can actually do cross joins and see the full funnel. Specifically if you go in eli-kpi it's massive - you can read all the SQL statements. But I want to make a blog about the power of this. Once you set it up and then everything is there then we can finally give full visibility of the user from end-to-end including shopping, certifying, subscriptions, Facebook ads, Google ads, analytics, GCP logs - everything can be put in a single place. For the first time you can have the journey of a user from going to the website all the way to using the product and buying new stuff or even dropping or being a repeat customer. Attribution. But this one is on mechanics of putting this and say that the first thing I'm doing in a company is getting the data warehouse in place. Obviously this requires DevOps infrastructure but it's crucial because most businesses need to run on data.
+sites: [ideaplaces]
 ---
 
 ## The Counterintuitive First Step

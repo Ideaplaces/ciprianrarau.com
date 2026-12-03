@@ -13,6 +13,7 @@ tags:
   - engineering-practices
   - i18n
   - static-analysis
+sites: [ideaplaces]
 draft: false
 metadata:
   featured: false

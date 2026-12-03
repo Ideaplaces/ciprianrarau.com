@@ -13,6 +13,7 @@ tags:
   - agents
   - architecture
   - complexity
+sites: [ideaplaces]
 draft: false
 image: /images/diagrams/ai-specialist-agents-million-token.png
 metadata:

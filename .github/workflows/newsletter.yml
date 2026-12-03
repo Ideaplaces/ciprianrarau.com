@@ -14,8 +14,10 @@ on:
         description: 'Send this post now, skipping the 24 hour hold'
         required: false
 
+# One group for the hourly and the manual run: two runs at once could both
+# pick the same post before either wrote the ledger.
 concurrency:
-  group: newsletter-${{ github.event_name == 'workflow_dispatch' && 'manual' || 'auto' }}
+  group: newsletter
   cancel-in-progress: false
 
 jobs:

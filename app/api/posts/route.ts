@@ -23,6 +23,7 @@ export function GET(): NextResponse {
     publishDate: p.frontmatter.publishDate,
     category: p.frontmatter.category ?? null,
     readingMinutes: p.readingMinutes,
+    sites: p.frontmatter.sites ?? [],
     url: `${SITE}/blog/${p.slug}`,
   }));
 

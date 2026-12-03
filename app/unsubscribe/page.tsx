@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Container } from '@/components/Container';
-import { verifyUnsubscribeToken } from '@/lib/newsletter/token';
+import { listsOf, verifyUnsubscribeToken } from '@/lib/newsletter/token';
 import { markUnsubscribed } from '@/lib/newsletter/store';
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +31,7 @@ export default async function UnsubscribePage({
     if (payload) {
       email = payload.email;
       try {
-        await markUnsubscribed(payload.list, payload.email);
+        for (const list of listsOf(payload)) await markUnsubscribed(list, payload.email);
         outcome = 'done';
       } catch (err) {
         console.error('[newsletter] unsubscribe failed:', (err as Error).message);

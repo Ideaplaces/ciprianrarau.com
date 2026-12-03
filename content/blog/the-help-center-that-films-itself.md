@@ -18,6 +18,7 @@ metadata:
   showDate: true
   showReadingTime: true
   showTags: true
+sites: [ideaplaces, tourcockpit]
 ---
 
 Documentation has a dirty secret: it is a photograph of the product on the day someone wrote it.

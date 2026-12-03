@@ -1,9 +1,9 @@
 /**
  * The subscriber list, owned by us, in Azure Table Storage.
  *
- * One `subscribers` table, partitioned by list: `ciprianrarau` (this site)
- * and `ideaplaces` (ideaplaces.com signs its readers up into the same
- * table through its own /api/subscribe). RowKey is the lowercased email,
+ * One `subscribers` table, partitioned by list: `ciprianrarau` (this site),
+ * `ideaplaces` and `tourcockpit` (each site signs its readers up into the
+ * same table through its own subscribe route). RowKey is the lowercased email,
  * so a repeat signup is an idempotent upsert, and unsubscribing flips
  * `status` rather than deleting the row: the row doubles as a suppression
  * record so a later re-import can never resurrect someone who opted out.
@@ -15,7 +15,7 @@
 
 import { TableClient } from '@azure/data-tables';
 
-export const LISTS = ['ciprianrarau', 'ideaplaces'] as const;
+export const LISTS = ['ciprianrarau', 'ideaplaces', 'tourcockpit'] as const;
 export type ListName = (typeof LISTS)[number];
 
 export const SUBSCRIBERS_TABLE = 'subscribers';

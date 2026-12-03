@@ -21,6 +21,7 @@ metadata:
   showTags: true
 transcript: |
   I want to talk about how I set up my dev machine. I have a folder that is a dev machine, and I wanted to check how it's being done and how I do there. I'll do the backup mechanism, the separate disk drive, how I use a very intense machine with a lot of CPU, very quick, that allows me to have different folders. Basically, my entire development is now not running on my machine but is running in the cloud. Say how much it costs to do this deployed in Asia.
+sites: [ideaplaces]
 ---
 
 ## The Moment I Stopped Developing Locally

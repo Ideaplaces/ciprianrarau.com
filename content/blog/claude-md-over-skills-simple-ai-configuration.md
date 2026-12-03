@@ -29,6 +29,7 @@ transcript: |
   workflows. If you already have a layered context system that works, the formalism adds overhead
   without payoff. I work across multiple companies with different teammates in each, and the CLAUDE.md
   approach scales because each company gets its own meta repo with its own layered configuration.
+sites: [ideaplaces]
 ---
 
 ## The Skills Architecture

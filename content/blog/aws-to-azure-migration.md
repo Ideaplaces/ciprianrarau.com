@@ -22,6 +22,7 @@ metadata:
   showTags: true
 transcript: |
   AWS to Azure is a big thing. I've been working with all cloud providers from Google Cloud to AWS to Azure. In all three of them, I'm working with production applications. The migration philosophy is incremental - small, testable, reversible changes. Staging environment becomes the production rehearsal.
+sites: [ideaplaces]
 ---
 
 This was not a theoretical exercise or a weekend lab project. I did this migration for a real client with paying customers who could not afford downtime. Every decision had to account for the fact that production traffic was flowing and real users were depending on the system staying up throughout the process.

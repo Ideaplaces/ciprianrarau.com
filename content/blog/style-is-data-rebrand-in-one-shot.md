@@ -18,6 +18,7 @@ metadata:
   showDate: true
   showReadingTime: true
   showTags: true
+sites: [ideaplaces]
 ---
 
 This weekend [TourCockpit](https://tourcockpit.com), my booking platform for tour companies,

@@ -20,6 +20,7 @@ metadata:
   showTags: true
 transcript: |
   Another blog that I'd like to create is related to the way I handle putting all the repositories of a business into a single meta folder. Basically, let's say a company has five different GitHub repositories. Inside the meta folder I have everything. When I'm opening up my folders, I'm always opening up the full workspace with everything inside. Also, the meta is being saved as a separate repository itself. This one alone allows to have a bird's eye view of everything in one shot of the entire business. Also, allows the AI and myself to be able to cross-work across repositories. Given that I'm working with Claude Code, I can open up a console at the root level always at a root level and then I'm telling the AI to go in backend, mobile, web, devops, docs. So in everything to be up in sync. Always I only have for one company I only have one VSCode open, the one at the meta level which has access to everything else. Each folder has a claude.md at the meta level and each individual one, so it has the proper context at the right level. This allows even to have a styling guide like a CLAUDE.md at the company level which guides every conversation below. The advantages are massive here. And what makes it special is the workspace from VSCode which allows me to see every repository separately just to keep context for one company.
+sites: [ideaplaces]
 ---
 
 ## The Problem with Multiple Repositories

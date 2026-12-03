@@ -17,6 +17,7 @@ metadata:
   showDate: true
   showReadingTime: true
   showTags: true
+sites: [ideaplaces]
 ---
 
 # How I Turned a Color Palette Generator Into a Professional Design System in One Session

@@ -15,6 +15,7 @@ tags:
   - developer-experience
 metadata:
   canonical: https://ciprianrarau.com/github-monday-integration
+sites: [ideaplaces]
 ---
 
 Every developer knows this pain: you're deep in flow, you've just shipped a feature, and now you need to go update the Monday.com task. Change the status. Add a comment. Link the PR. Then do it again when it hits staging. And again when it goes to production.

@@ -5,7 +5,7 @@
  * page. The human-visible link in the footer goes to /unsubscribe instead.
  */
 
-import { verifyUnsubscribeToken } from '@/lib/newsletter/token';
+import { listsOf, verifyUnsubscribeToken } from '@/lib/newsletter/token';
 import { markUnsubscribed } from '@/lib/newsletter/store';
 
 export const runtime = 'nodejs';
@@ -24,7 +24,7 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   try {
-    await markUnsubscribed(payload.list, payload.email);
+    for (const list of listsOf(payload)) await markUnsubscribed(list, payload.email);
   } catch (err) {
     console.error('[newsletter] unsubscribe failed:', (err as Error).message);
     return new Response('Try again later', { status: 502 });

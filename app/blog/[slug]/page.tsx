@@ -24,6 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     robots: post.frontmatter.draft ? { index: false, follow: false } : undefined,
     title: post.frontmatter.title,
     description: post.frontmatter.excerpt,
+    // The post is also shown on ideaplaces.com and tourcockpit.com (frontmatter
+    // `sites`); this is its one address for search engines.
+    alternates: { canonical: `https://ciprianrarau.com/blog/${slug}` },
     openGraph: {
       title: post.frontmatter.title,
       description: post.frontmatter.excerpt,

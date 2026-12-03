@@ -8,6 +8,7 @@ substack: true
 tags: ["c3", "claude-code", "autonomous-agents", "shipping", "devops", "open-source"]
 image: ""
 contentType: markdown
+sites: [ideaplaces]
 draft: false
 linkedin: |
   I just open sourced C3: an AI agent that runs on my dev machine and acts on my behalf.

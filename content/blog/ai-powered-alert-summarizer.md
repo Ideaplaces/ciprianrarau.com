@@ -23,6 +23,7 @@ metadata:
   showTags: true
 transcript: |
   I'm getting AI to read my logs. When an alert fires, instead of getting a raw "Backend API Errors exceeded threshold" message, I get a summary that says "Users are getting 500 errors on the /auth endpoint, looks like the database connection pool is exhausted, here's what you should check." Claude reads the logs, understands the pattern, tells me what's happening. All serverless, costs less than a dollar a month.
+sites: [ideaplaces]
 ---
 
 I have been paged at 2 AM more times than I can count, only to spend the first several minutes squinting at raw log lines trying to figure out what actually broke. That delay always frustrated me. It felt like the monitoring system was doing half its job, telling me something was wrong but leaving me to figure out the rest on my own. I wanted the alert itself to tell me what happened, so I could skip straight to fixing it.

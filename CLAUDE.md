@@ -197,6 +197,12 @@ showing value." Reference posts: `style-is-data-rebrand-in-one-shot.md` and
 - **Anything IdeaPlaces is fair game, by name, with links.** Chip holds full IP on the IdeaPlaces portfolio, so posts should name the products and link to them (tourcockpit.com, styleguide.ideaplaces.com, ideaplaces.com, and the rest). Chip, 2026-08-31: "for any project that is there, you can put links to it, to all of them." Public product pages only; never internal URLs, keys, or customer data.
 - **No team member names** in prose.
 - **No markdown tables** in posts that sync to Substack (Substack API does not support them).
+- **`sites` names the other sites a post is on.** `sites: [ideaplaces, tourcockpit]` in the
+  frontmatter puts the post on ideaplaces.com/blog and tourcockpit.com/blog, rendered there from this
+  one source through `/api/sites/<site>/posts`; ciprianrarau.com is always implied. A post about
+  TourCockpit carries `tourcockpit`; everything carries `ideaplaces`. An unknown name fails the unit
+  tests. The newsletter sends the post once to the union of those sites' lists (Chip, 2026-12-02).
+  Spec: docs.ideaplaces.com/active-projects/website/shared-blog
 - **Keep `excerpt` under 255 characters.** It becomes the Substack subtitle, and Substack
   rejects anything longer, which blocks the whole post from syncing. Two posts silently could
   not sync for weeks because of this.

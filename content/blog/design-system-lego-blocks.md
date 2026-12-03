@@ -21,6 +21,7 @@ metadata:
   showTags: true
 transcript: |
   I built a complete design system for ImpactPulse by studying how styleguide.ideaplaces.com generates palettes and tokens, then created a reusable component library and refactored every page to use it.
+sites: [ideaplaces]
 ---
 
 I was reviewing a PR where my developer had "integrated a style guide." The colors changed. The background was different. But the font was exactly the same system font as before, and every page still had its own inline button styles, its own card markup, its own badge colors. It looked different but it wasn't a design system. It was a palette swap.

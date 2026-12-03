@@ -31,6 +31,7 @@ export async function renderNewPostEmail(
   post: Post,
   postUrl: string,
   unsubscribeUrl: string,
+  subscribedOn = 'ciprianrarau.com or ideaplaces.com',
 ): Promise<{ html: string; text: string }> {
   const date = new Date(post.frontmatter.publishDate).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -45,6 +46,7 @@ export async function renderNewPostEmail(
       introMarkdown={intro(post.content)}
       postUrl={postUrl}
       unsubscribeUrl={unsubscribeUrl}
+      subscribedOn={subscribedOn}
     />
   );
   const html = await render(element);
@@ -55,7 +57,7 @@ export async function renderNewPostEmail(
     '',
     `Read the full post: ${postUrl}`,
     '',
-    `You're getting this because you subscribed on ciprianrarau.com or ideaplaces.com.`,
+    `You're getting this because you subscribed on ${subscribedOn}.`,
     `Unsubscribe: ${unsubscribeUrl}`,
   ].join('\n');
   return { html, text };

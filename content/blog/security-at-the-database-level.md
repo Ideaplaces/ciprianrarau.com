@@ -6,6 +6,7 @@ category: Building
 excerpt: "TourCockpit can be used from the web, the API, WhatsApp, a phone call and Claude. Every one of those ends at the same place: Postgres, which refuses any row that belongs to another company."
 image: /images/diagrams/security-at-the-database-level-diagram-59271b21.png
 substack: true
+sites: [ideaplaces, tourcockpit]
 draft: false
 tags:
   - security

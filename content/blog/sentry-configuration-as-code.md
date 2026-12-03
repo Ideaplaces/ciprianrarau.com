@@ -16,6 +16,7 @@ tags:
   - alerts
   - production-first
 contentType: markdown
+sites: [ideaplaces]
 draft: false
 metadata:
   canonical: https://ciprianrarau.com/blog/sentry-configuration-as-code

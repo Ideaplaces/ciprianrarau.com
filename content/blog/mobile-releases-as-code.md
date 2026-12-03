@@ -13,6 +13,7 @@ tags:
   - google-play
   - app-store-connect
   - devops-automation
+sites: [ideaplaces]
 draft: false
 metadata:
   featured: false

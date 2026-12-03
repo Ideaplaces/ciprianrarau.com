@@ -21,6 +21,7 @@ metadata:
   showTags: true
 transcript: |
   The one thing I'm very passionate about is the fact that I'm writing specs for AI, and then based on specs I'm writing the code, and then based on the specs I'm doing the marketing and the help articles. In a single codebase I'm using the actual components for help, marketing, and the real codebase, and then I'm using with mock data for help previews, so the help actually shows the real thing.
+sites: [ideaplaces]
 ---
 
 ## The Core Problem

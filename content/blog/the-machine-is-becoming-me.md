@@ -6,6 +6,7 @@ category: Thinking
 excerpt: "DHH spent 3,000 hours building an operating system for the age of agents. Reading about it, I realized I have been building the same thing for a year, one layer up. My dev machine stopped being infrastructure. It is turning into an extension of my mind."
 image: /images/diagrams/the-machine-is-becoming-me-diagram-ec65f5f4.png
 substack: true
+sites: [ideaplaces]
 draft: true
 tags:
   - ai-agents

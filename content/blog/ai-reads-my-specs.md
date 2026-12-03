@@ -20,6 +20,7 @@ metadata:
   showTags: true
 transcript: |
   I'm writing specs for AI, and then based on specs I'm writing the code. AI can do individual tasks if I give it the right directions. The thing is that I have to guide more and more complex and bigger systems faster and faster. AI handles the details, I comprehend the system. It's iterative - every step has validation criteria. I'm always there, always looking at it. It really becomes an extension of myself.
+sites: [ideaplaces]
 ---
 
 ## The Moment I Stopped Vibe Coding

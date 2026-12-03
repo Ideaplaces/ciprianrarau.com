@@ -24,6 +24,7 @@ metadata:
   showTags: true
 transcript: |
   I want to create a blog about how I manage billing across GCP projects. The process is: export billing data to BigQuery, write SQL queries to understand actual costs, create a living document that locks in the current understanding, use the data to optimize, then set up budget alerts with smart deduplication and Slack notifications. This is a methodology post - how to automate billing observability so it stands the test of time.
+sites: [ideaplaces]
 ---
 
 ## The Moment I Realized I Was Flying Blind

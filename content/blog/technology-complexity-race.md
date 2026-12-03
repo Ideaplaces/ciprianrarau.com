@@ -8,6 +8,7 @@ substack: true
 tags: ["AI","technology","complexity","future","society"]
 image: /images/diagrams/technology-complexity-race-diagram-dede4eab.png
 contentType: markdown
+sites: [ideaplaces]
 draft: false
 transcript: |
   === TRANSCRIPT SESSION 1: [2025-11-05] ===

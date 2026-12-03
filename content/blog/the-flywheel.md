@@ -6,6 +6,7 @@ excerpt: "I can only dictate so many words a day. The only way past that limit i
 category: Thinking
 tags: [agents, agentic-systems, ai-engineering, automation, metrics]
 substack: false
+sites: [ideaplaces]
 draft: true
 ---
 

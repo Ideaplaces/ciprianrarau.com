@@ -8,6 +8,7 @@ substack: true
 tags: ["AI","iOS","debugging","react-native","expo","fastlane","CI-CD","productivity"]
 image: ""
 contentType: markdown
+sites: [ideaplaces]
 draft: false
 ---
 
