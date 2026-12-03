@@ -5,9 +5,18 @@
  * unsubscribe link, and RFC 8058 one-click unsubscribe headers.
  *
  * Sends through Azure Communication Services as chip@ciprianrarau.com.
- * Recipients come from the `subscribers` table (both lists, deduped).
- * The `sends` table is the ledger: a post already in it is never sent
- * again, which is what makes running `--auto` on every deploy safe.
+ * Recipients come from the `subscribers` table: the lists of the sites the
+ * post is on (frontmatter `sites`, ciprianrarau always), one recipient per
+ * address however many of those lists it is on (recipients.mjs). The
+ * `sends` table is the ledger twice over: a row per recipient under
+ * `post-<slug>` (queued when the announcement starts, so the set is frozen;
+ * sending before the mail, sent after it, failed with its attempt count),
+ * so a run that dies halfway never mails anyone twice and a bad address is
+ * retried a bounded number of times (announce.mjs); and the `post` row once
+ * nothing is left to retry, which is what makes running `--auto` every hour
+ * safe. Every mail carries an operation id made from the post and the
+ * address, so a send whose answer was lost is not a second send.
+ * Spec: docs.ideaplaces.com/active-projects/website/shared-blog
  * `--auto` holds a post for 24 hours after its publishDate (due.mjs), so it
  * can still be edited; the hourly newsletter workflow sends it after that.
  *
@@ -30,10 +39,12 @@ import { EmailClient } from '@azure/communication-email';
 import { unsubscribeToken } from './token.mjs';
 import { renderNewPostEmail } from './render-email.tsx';
 import { dueForAnnouncement } from './due.mjs';
+import { ALL_LISTS, listsForPost, pending, postUrlFor, recipientsFrom, subscribedOnLine } from './recipients.mjs';
+import { announceTo, frozen, stuckEmails, toSend } from './announce.mjs';
+import crypto from 'node:crypto';
 
 const SITE = 'https://ciprianrarau.com';
 const FROM = 'chip@ciprianrarau.com';
-const LISTS = ['ciprianrarau', 'ideaplaces'];
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog');
 
 // ---------- args ----------
@@ -102,26 +113,59 @@ async function sentSlugs() {
 
 // ---------- recipients ----------
 
-async function activeRecipients() {
-  const byEmail = new Map();
-  for (const list of LISTS) {
+async function activeRecipients(lists) {
+  // Every list, not only the post's: a recipient's unsubscribe link has to
+  // cover the lists this post did not go to.
+  const rows = [];
+  for (const list of ALL_LISTS) {
     for await (const row of subscribers.listEntities({
       queryOptions: { filter: `PartitionKey eq '${list}' and status eq 'active'` },
     })) {
-      if (!byEmail.has(row.rowKey)) byEmail.set(row.rowKey, { email: row.rowKey, list });
+      rows.push({ list, email: row.rowKey, status: 'active' });
     }
   }
-  return [...byEmail.values()];
+  return recipientsFrom(rows, lists);
+}
+
+/** This post's per-recipient ledger rows. */
+async function ledgerRowsFor(slug) {
+  const rows = [];
+  for await (const row of sends.listEntities({
+    queryOptions: { filter: `PartitionKey eq 'post-${slug}'` },
+  })) {
+    rows.push({ email: row.rowKey, status: row.status, attempts: Number(row.attempts ?? 0) });
+  }
+  return rows;
+}
+
+async function recordRecipient(slug, recipient, status, attempts) {
+  await sends.upsertEntity(
+    {
+      partitionKey: `post-${slug}`,
+      rowKey: recipient.email,
+      lists: recipient.lists.join(','),
+      status,
+      attempts,
+      at: new Date().toISOString(),
+    },
+    'Merge',
+  );
+}
+
+/** A stable id per post and address: ACS treats a repeat with the same id as the same send. */
+function operationIdFor(slug, email) {
+  const hex = crypto.createHash('sha256').update(`${slug}\n${email}`).digest('hex');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
 // ---------- send ----------
 
 async function sendToRecipient(emailClient, secret, post, recipient) {
-  const postUrl = `${SITE}/blog/${post.slug}?utm_source=newsletter&utm_medium=email&utm_campaign=${post.slug}`;
-  const token = unsubscribeToken(recipient.list, recipient.email, secret);
+  const postUrl = `${postUrlFor(recipient, post.slug)}?utm_source=newsletter&utm_medium=email&utm_campaign=${post.slug}`;
+  const token = unsubscribeToken((recipient.allLists ?? recipient.lists).join(','), recipient.email, secret);
   const unsubscribeUrl = `${SITE}/unsubscribe?token=${token}`;
   const oneClickUrl = `${SITE}/api/unsubscribe?token=${token}`;
-  const { html, text } = await renderNewPostEmail(post, postUrl, unsubscribeUrl);
+  const { html, text } = await renderNewPostEmail(post, postUrl, unsubscribeUrl, subscribedOnLine(recipient.allLists ?? recipient.lists));
 
   const message = {
     senderAddress: FROM,
@@ -138,8 +182,9 @@ async function sendToRecipient(emailClient, secret, post, recipient) {
     },
   };
 
+  const options = { operationId: operationIdFor(post.slug, recipient.email) };
   try {
-    const poller = await emailClient.beginSend(message);
+    const poller = await emailClient.beginSend(message, options);
     const result = await poller.pollUntilDone();
     if (result.status !== 'Succeeded') {
       throw new Error(`ACS status ${result.status}: ${result.error?.message ?? ''}`);
@@ -150,7 +195,7 @@ async function sendToRecipient(emailClient, secret, post, recipient) {
     // more than the header, so retry once without custom headers.
     if (String(err.message).toLowerCase().includes('header')) {
       delete message.headers;
-      const poller = await emailClient.beginSend(message);
+      const poller = await emailClient.beginSend(message, options);
       const result = await poller.pollUntilDone();
       if (result.status !== 'Succeeded') {
         throw new Error(`ACS status ${result.status}: ${result.error?.message ?? ''}`);
@@ -164,15 +209,30 @@ async function sendToRecipient(emailClient, secret, post, recipient) {
 async function announce(post) {
   const secret = requireEnv('NEWSLETTER_UNSUBSCRIBE_SECRET');
 
-  const recipients = mode.to
-    ? [{ email: mode.to, list: 'ciprianrarau' }]
-    : await activeRecipients();
+  const lists = listsForPost(post.frontmatter.sites);
+  let recipients;
+  if (mode.to) {
+    recipients = [{ email: mode.to.trim().toLowerCase(), lists: ['ciprianrarau'], allLists: ['ciprianrarau'] }];
+  } else {
+    const all = await activeRecipients(lists);
+    let ledger = mode.force ? [] : await ledgerRowsFor(post.slug);
+    const stuck = stuckEmails(ledger);
+    if (stuck.length > 0) console.warn(`  ${stuck.length} left "sending" by a run that died (may or may not have been mailed), not retried: ${stuck.join(', ')}`);
+    if (!frozen(ledger)) {
+      // The announcement starts (or never got past queueing): fix the set now.
+      const queued = pending(all, new Set(ledger.map((row) => row.email)));
+      if (!mode.dryRun) for (const recipient of queued) await recordRecipient(post.slug, recipient, 'queued', 0);
+      ledger = [...ledger, ...queued.map((recipient) => ({ email: recipient.email, status: 'queued', attempts: 0 }))];
+    }
+    const due = toSend(ledger);
+    recipients = all.filter((recipient) => due.has(recipient.email)).map((recipient) => ({ ...recipient, attempts: due.get(recipient.email) }));
+  }
 
-  console.log(`Post: ${post.slug} ("${post.frontmatter.title}")`);
-  console.log(`Recipients: ${recipients.length}${mode.to ? ' (test send)' : ''}`);
+  console.log(`Post: ${post.slug} ("${post.frontmatter.title}") on ${lists.join(', ')}`);
+  console.log(`Recipients: ${recipients.length}${mode.to ? ' (test send)' : mode.force ? ' (forced, ledger ignored)' : ' not yet sent'}`);
 
   if (mode.dryRun) {
-    for (const r of recipients) console.log(`  would send to ${r.email} (${r.list})`);
+    for (const r of recipients) console.log(`  would send to ${r.email} (${r.lists.join(', ')}) -> ${postUrlFor(r, post.slug)}`);
     const previewPath = path.join(process.cwd(), `newsletter-preview-${post.slug}.html`);
     const token = unsubscribeToken('ciprianrarau', 'preview@example.com', secret);
     const { html } = await renderNewPostEmail(
@@ -186,21 +246,17 @@ async function announce(post) {
   }
 
   const emailClient = new EmailClient(requireEnv('ACS_CONNECTION_STRING'));
-  let sent = 0;
-  let failed = 0;
-  for (const recipient of recipients) {
-    try {
-      await sendToRecipient(emailClient, secret, post, recipient);
-      sent++;
-      console.log(`  sent to ${recipient.email}`);
-    } catch (err) {
-      failed++;
-      console.error(`  FAILED for ${recipient.email}: ${err.message}`);
-    }
-  }
-  console.log(`Done: ${sent} sent, ${failed} failed.`);
+  const { sent, failed, givenUp, complete, broken } = await announceTo(recipients, {
+    send: (recipient) => sendToRecipient(emailClient, secret, post, recipient),
+    record: (recipient, status, attempts) => (mode.to ? Promise.resolve() : recordRecipient(post.slug, recipient, status, attempts)),
+    log: (line) => console.log(line),
+  });
+  console.log(`Done: ${sent} sent, ${failed} failed${givenUp > 0 ? `, ${givenUp} given up` : ''}.`);
 
-  if (!mode.to) {
+  // The post row closes the announcement once nothing is left to retry; with a
+  // failure that still has tries, it stays open and the next hourly run retries
+  // those addresses alone.
+  if (!mode.to && complete) {
     await sends.upsertEntity(
       {
         partitionKey: 'post',
@@ -215,7 +271,7 @@ async function announce(post) {
     console.log(`Ledger updated: ${post.slug} marked as sent.`);
   }
 
-  if (failed > 0 && sent === 0) process.exit(1);
+  return { sent, failed, broken };
 }
 
 // ---------- modes ----------
@@ -261,7 +317,8 @@ async function main() {
         process.exit(1);
       }
     }
-    await announce(post);
+    const out = await announce(post);
+    if (out && out.broken) process.exit(1);
     return;
   }
 
@@ -271,9 +328,15 @@ async function main() {
       console.log('No new posts to announce.');
       return;
     }
+    // Every due post gets its turn. The run is red only when a post went out
+    // to nobody on a first try (the mailer, not an address); a retry run of
+    // failed addresses alone stays green, and gives up after MAX_ATTEMPTS.
+    let broken = false;
     for (const post of candidates) {
-      await announce(post);
+      const out = await announce(post);
+      if (out && out.broken) broken = true;
     }
+    if (broken) process.exit(1);
     return;
   }
 
