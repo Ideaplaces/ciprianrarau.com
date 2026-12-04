@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.6
 # Multi-stage build for Next.js 15 standalone output.
 
-FROM node:20-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 # npm install (not npm ci) tolerates the picomatch peer-dep dedup conflict
@@ -9,14 +9,14 @@ COPY package.json package-lock.json ./
 # (picomatch ^3 || ^4). --legacy-peer-deps mirrors the previous Astro setup.
 RUN npm install --legacy-peer-deps --no-audit --no-fund
 
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-FROM node:20-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
