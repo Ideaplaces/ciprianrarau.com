@@ -4,6 +4,7 @@ title: "My agents only ping me when I have to decide"
 publishDate: 2026-12-08T00:58:52Z
 author: Ciprian Rarau
 excerpt: "When my agents were posting everything, there was so much coming my way that I stopped reading. One of them, the agent that watches our CI, sent me a report of 14,000 characters. I couldn't read it."
+image: /images/diagrams/my-agents-only-ping-me-when-i-have-to-decide-diagram-c19afde2.png
 category: Building
 tags: []
 substack: false
@@ -23,6 +24,26 @@ Some run on schedule. Every five minutes, one looks at the logs of our products.
 Some start on an event. An error shows up in production, an agent picks it up, looks at the code and the logs, and opens a pull request with the fix.
 
 They all seem similar, but one is triggered by me, one by time, and the other one by events.
+
+```mermaid
+flowchart TB
+    me["Me, in a Claude Code<br/>conversation"]
+    time["A schedule<br/>every 5 min, weekly"]
+    event["An event<br/>an error in production"]
+    work["The agents work<br/>review, test, fix, open a PR"]
+    ask{"Do I have to<br/>take a decision?"}
+    quiet["Nothing comes to me<br/>the work is in the PR"]
+    ping["One short post in Discord<br/>I continue the conversation"]
+
+    me -->|"1. I start it"| work
+    time -->|"1. it wakes up"| work
+    event -->|"1. it triggers"| work
+    work -->|"2. done"| ask
+    ask -->|"3. no"| quiet
+    ask -->|"3. yes"| ping
+```
+
+![Diagram 1](/images/diagrams/my-agents-only-ping-me-when-i-have-to-decide-diagram-c19afde2.png?v=3b1e4e6c)
 
 ## I can continue any conversation
 
