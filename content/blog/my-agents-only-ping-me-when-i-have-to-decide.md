@@ -15,6 +15,10 @@ When my agents were posting everything, there was so much coming my way that I s
 
 My attention is limited. So the agentic system I'm building has to be fully aligned with me, and that means an agent only pings me when I have to take a decision. The rest I read when I want to.
 
+## I started them one by one
+
+I reached a conclusion: everything I'm doing these days is to align my agents with myself. That's why I started them one by one, and I keep on adding them. I started the first one in March. Today I have more than 150 of them, subagents, schedulers and listeners, and every day I'm working on them.
+
 ## Three ways an agent starts
 
 Some I start myself. I'm in a Claude Code conversation, building something with my son Luca, and other agents run from that conversation. Before anything is pushed, one reviews the code and another checks the tests. When a screen changes, an agent goes through TourCockpit.com in a real browser, the way our customers would. When we change the API, another agent checks that the errors still make sense to Faro, our assistant that does everything the screens do.
@@ -65,4 +69,6 @@ After that 14,000 character report, every agent got the same rule: one short mes
 
 Every rule has the date and what happened. One day four agents asked me for the same fix, and it was already merged. Another time an agent posted a message I didn't understand at all. Both became rules, so the next agent doesn't do it again.
 
-Every day, I'm aligning them more and more to myself.
+## The work compounds
+
+That's what I realized: the work compounds, and they become more and more like me.
