@@ -207,6 +207,17 @@ showing value." Reference posts: `style-is-data-rebrand-in-one-shot.md` and
   rejects anything longer, which blocks the whole post from syncing. Two posts silently could
   not sync for weeks because of this.
 
+### Bans are code (2026-12-09)
+
+`npm run lint` holds the bans in `lint/bans.mjs`, each message led by its id with the why and
+the fix: in code, `.then` chains, dashes between words in site copy, hex colours in markup,
+ports 3000, 8000 and 8080; in `content/blog/`, a dash in a post, an excerpt over 255
+characters, a table in a post with `substack: true`. Their past is in `lint/baseline.json`,
+which only shrinks (`npm run lint:baseline` after a sweep). A new comment in `app/`,
+`components/` or `lib/` carries a link to its source; a lint disable carries a reason after
+` -- `. The deploy runs both before it builds. `_legacy-astro/` is pinned to its frozen tree.
+Check: lint/bans.mjs, scripts/lint.mjs, scripts/content-bans.mjs, scripts/ci/comment-gate.mjs, tests/unit/lint-bans.test.ts, tests/unit/legacy-frozen.test.ts.
+
 ## Newsletter (our own list, no third-party provider)
 
 The subscriber list is ours, in Azure Table Storage (`stideaplacesnewsletter` in

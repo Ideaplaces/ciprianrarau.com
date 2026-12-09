@@ -1,0 +1,56 @@
+{
+  "app/cv/page.tsx": {
+    "no-dash": 11
+  },
+  "app/layout.tsx": {
+    "no-dash": 1
+  },
+  "app/opengraph-image.tsx": {
+    "no-dash": 1
+  },
+  "app/page.tsx": {
+    "no-dash": 1
+  },
+  "content/blog/ai-powered-alert-summarizer.md": {
+    "no-table-in-substack-post": 3
+  },
+  "content/blog/ai-reads-my-specs.md": {
+    "no-table-in-substack-post": 1
+  },
+  "content/blog/aws-to-azure-migration.md": {
+    "no-table-in-substack-post": 1
+  },
+  "content/blog/cloud-billing-observability-every-dollar-tracked.md": {
+    "no-table-in-substack-post": 5
+  },
+  "content/blog/company-docs-dna-of-the-business.md": {
+    "no-table-in-substack-post": 4
+  },
+  "content/blog/devops-across-clouds-production-first.md": {
+    "no-dash-in-post": 7
+  },
+  "content/blog/google-workspace-as-code.md": {
+    "no-table-in-substack-post": 1
+  },
+  "content/blog/production-first-mindset-evolution.md": {
+    "no-dash-in-post": 3
+  },
+  "content/blog/slack-configuration-as-code.md": {
+    "no-table-in-substack-post": 3
+  },
+  "content/blog/specs-as-single-source-of-truth.md": {
+    "no-table-in-substack-post": 1
+  },
+  "content/blog/tmls-digitizer-hackathon.md": {
+    "no-long-excerpt": 1
+  },
+  "content/blog/voice-analytics-revolution.md": {
+    "no-dash-in-post": 15
+  },
+  "content/blog/you-are-the-bottleneck.md": {
+    "no-table-in-substack-post": 1
+  },
+  "lib/data/track-record.ts": {
+    "no-dash": 4
+  }
+}

@@ -12,6 +12,7 @@ concurrency:
 permissions:
   id-token: write
   contents: read
+  actions: read
 
 env:
   ACR_NAME: ${{ vars.ACR_NAME }}
@@ -31,6 +32,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Set up Node
         uses: actions/setup-node@v6
@@ -40,6 +44,22 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Gate base (the head of the last green run, never older than the gates)
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: deploy.yml
+          BRANCH: main
+        run: echo "sha=$(bash scripts/ci/gate-base.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Lint (every ban in lint/bans.mjs, code and posts, baseline only shrinks)
+        env:
+          LINT_BASE: ${{ steps.base.outputs.sha }}
+        run: npm run lint
+
+      - name: Comment gate (a new comment carries a link, a disable carries a reason)
+        run: node scripts/ci/comment-gate.mjs ${{ steps.base.outputs.sha }}..HEAD
 
       - name: Typecheck
         run: npm run typecheck
