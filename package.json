@@ -7,7 +7,9 @@
     "dev": "next dev -p 5310",
     "build": "next build",
     "start": "next start -p 5310",
-    "lint": "next lint",
+    "lint": "node scripts/lint.mjs",
+    "lint:baseline": "node scripts/lint.mjs --update-baseline",
+    "lint:comments": "node scripts/ci/comment-gate.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
@@ -37,15 +39,19 @@
     "unified": "^11.0.5"
   },
   "devDependencies": {
+    "@next/eslint-plugin-next": "^15.5.29",
     "@tailwindcss/typography": "^0.5.15",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.20",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.23.13",
     "typescript": "^5.7.2",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^4.1.8"
   }
 }

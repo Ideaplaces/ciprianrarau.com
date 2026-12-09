@@ -1,0 +1,10 @@
+export type Counts = Record<string, Record<string, number>>;
+export type Change = { file: string; ban: string; now: number; allowed: number };
+export function banOf(message: { message?: string }): string | null;
+export function countBans(results: unknown[], root: string): Counts;
+export function compareToBaseline(counts: Counts, baseline: Counts): { over: Change[]; under: Change[] };
+export function sortedBaseline(counts: Counts): Counts;
+export function banIds(bansText: string | null): string[];
+export function mergeCounts(a: Counts, b: Counts): Counts;
+export function invalidCounts(baseline: Counts): string[];
+export function raises(next: Counts, previous: Counts, knownBans?: string[]): Change[];
