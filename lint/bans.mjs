@@ -37,10 +37,9 @@ export const BANS = [
     files: CODE,
     ignores: TESTS,
     selectors: [
-      `Property[key.name=/^port$|Port$|^PORT$/] > ${COMMON_PORT}`,
-      `Property[key.value=/^port$|Port$|^PORT$/] > ${COMMON_PORT}`,
-      `VariableDeclarator[id.name=/^port$|Port$|^PORT$/] > ${COMMON_PORT}`,
-      `VariableDeclarator[id.name=/^port$|Port$|^PORT$/] > LogicalExpression > ${COMMON_PORT}`,
+      `Property[key.name=/^port$|Port$|(^|_)PORT$/] > ${COMMON_PORT}`,
+      `Property[key.value=/^port$|Port$|(^|_)PORT$/] > ${COMMON_PORT}`,
+      `VariableDeclarator[id.name=/^port$|Port$|(^|_)PORT$/] ${COMMON_PORT}`,
       `LogicalExpression[left.property.name='PORT'] > ${COMMON_PORT}`,
     ],
     message:
@@ -70,7 +69,12 @@ function banRule({ id, selectors, message }) {
   return {
     meta: { type: 'problem', schema: [] },
     create(context) {
-      const report = (node) => context.report({ node, message: `${id}: ${message}` });
+      const reported = new WeakSet();
+      const report = (node) => {
+        if (reported.has(node)) return;
+        reported.add(node);
+        context.report({ node, message: `${id}: ${message}` });
+      };
       return Object.fromEntries(selectors.map((selector) => [selector, report]));
     },
   };
