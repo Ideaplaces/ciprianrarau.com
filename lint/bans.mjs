@@ -37,8 +37,10 @@ export const BANS = [
     files: CODE,
     ignores: TESTS,
     selectors: [
-      `Property[key.name=/port/i] > ${COMMON_PORT}`,
-      `VariableDeclarator[id.name=/port/i] ${COMMON_PORT}`,
+      `Property[key.name=/^port$|Port$|^PORT$/] > ${COMMON_PORT}`,
+      `Property[key.value=/^port$|Port$|^PORT$/] > ${COMMON_PORT}`,
+      `VariableDeclarator[id.name=/^port$|Port$|^PORT$/] > ${COMMON_PORT}`,
+      `VariableDeclarator[id.name=/^port$|Port$|^PORT$/] > LogicalExpression > ${COMMON_PORT}`,
       `LogicalExpression[left.property.name='PORT'] > ${COMMON_PORT}`,
     ],
     message:

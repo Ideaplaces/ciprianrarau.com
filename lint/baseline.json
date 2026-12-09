@@ -48,7 +48,7 @@
     "no-dash-in-post": 15
   },
   "content/blog/you-are-the-bottleneck.md": {
-    "no-table-in-substack-post": 2
+    "no-table-in-substack-post": 1
   },
   "lib/data/track-record.ts": {
     "no-dash": 4

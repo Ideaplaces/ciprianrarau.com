@@ -38,6 +38,8 @@ describe('the code bans fire where they apply, each message led by its id', () =
   it('a common port', async () => {
     expect(await bans('export const port = Number(process.env.PORT) || 3000;\n', 'lib/probe.ts')).toEqual(['no-common-port']);
     expect(await bans('export const port = 5310;\n', 'lib/probe.ts')).toEqual([]);
+    expect(await bans('export const cfg = { "port": 8080 };\n', 'lib/probe.ts')).toEqual(['no-common-port']);
+    expect(await bans('export const reportDelayMs = 3000;\nexport const importTimeout = 8000;\nexport const o = { transportTimeoutMs: 8000 };\nexport const supportPoll = async () => { await new Promise((r) => setTimeout(r, 3000)) };\n', 'lib/probe.ts')).toEqual([]);
   });
 });
 
@@ -57,6 +59,7 @@ describe('the post bans', () => {
     const table = '| a | b |\n|---|---|\n| 1 | 2 |';
     expect(postFindings(post('substack: true', table)).map((f) => f.ban)).toEqual(['no-table-in-substack-post']);
     expect(postFindings(post('substack: false', table))).toEqual([]);
+    expect(postFindings(post('substack: true', 'One part.\n\n---\n\nAnother part.'))).toEqual([]);
   });
 });
 

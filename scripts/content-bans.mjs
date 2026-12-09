@@ -5,6 +5,7 @@ import matter from 'gray-matter';
 
 const DASH = /[\w,.)!?*_] ?[\u2013\u2014] ?[\w(*_]/;
 const TABLE_RULE = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+const HAS_PIPE = /\|/;
 const FENCE = /^\s*(```|~~~)/;
 
 function proseLines(body) {
@@ -32,7 +33,7 @@ export function postFindings(source) {
   }
   if (typeof data.excerpt === 'string' && data.excerpt.length > 255) found.push({ ban: 'no-long-excerpt', line: 0 });
   if (data.substack === true) {
-    for (const { text, line } of lines) if (TABLE_RULE.test(text) && text.includes('-')) found.push({ ban: 'no-table-in-substack-post', line });
+    for (const { text, line } of lines) if (TABLE_RULE.test(text) && HAS_PIPE.test(text)) found.push({ ban: 'no-table-in-substack-post', line });
   }
   return found;
 }
