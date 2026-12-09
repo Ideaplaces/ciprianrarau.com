@@ -215,8 +215,8 @@ ports 3000, 8000 and 8080; in `content/blog/`, a dash in a post, an excerpt over
 characters, a table in a post with `substack: true`. Their past is in `lint/baseline.json`,
 which only shrinks (`npm run lint:baseline` after a sweep). A new comment in `app/`,
 `components/` or `lib/` carries a link to its source; a lint disable carries a reason after
-` -- `. The deploy runs both before it builds.
-Check: lint/bans.mjs, scripts/lint.mjs, scripts/content-bans.mjs, scripts/ci/comment-gate.mjs, tests/unit/lint-bans.test.ts.
+` -- `. The deploy runs both before it builds. `_legacy-astro/` is pinned to its frozen tree.
+Check: lint/bans.mjs, scripts/lint.mjs, scripts/content-bans.mjs, scripts/ci/comment-gate.mjs, tests/unit/lint-bans.test.ts, tests/unit/legacy-frozen.test.ts.
 
 ## Newsletter (our own list, no third-party provider)
 
