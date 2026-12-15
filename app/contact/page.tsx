@@ -21,7 +21,7 @@ export default function ContactPage() {
               <span className="inline-block h-px w-10 bg-secondary" />
               <span>Get in touch</span>
             </div>
-            <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] tracking-tight mb-6">
+            <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] md:leading-none tracking-tight mb-6">
               Send a message.
             </h1>
             <p className="text-lg leading-relaxed text-foreground-muted max-w-2xl mb-10">

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               <span className="inline-block h-px w-10 bg-secondary" />
               <span>Legal</span>
             </div>
-            <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] tracking-tight mb-10">
+            <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] md:leading-none tracking-tight mb-10">
               Privacy Policy
             </h1>
             <div className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:tracking-tight prose-a:text-primary">

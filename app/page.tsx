@@ -45,10 +45,10 @@ function Hero() {
               <span className="inline-block h-px w-10 bg-secondary" />
               <span>Ciprian (Chip) Rarau · Founder</span>
             </div>
-            <h1 className="font-heading text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight mb-8">
+            <h1 className="font-heading text-5xl md:text-7xl font-extrabold leading-[1.05] md:leading-none tracking-tight mb-8">
               I run a portfolio of products.
             </h1>
-            <p className="text-xl md:text-2xl leading-relaxed text-foreground-muted max-w-2xl mb-10">
+            <p className="text-xl md:text-2xl leading-relaxed md:leading-8 text-foreground-muted max-w-2xl mb-10">
               Across my own ventures and the companies I build with, the same problems keep
               showing up. Three instances of the same problem becomes a product.
             </p>

@@ -14,7 +14,7 @@ export default function NotFound() {
               <span className="inline-block h-px w-10 bg-secondary" />
               <span>404 · Not found</span>
             </div>
-            <h1 className="font-heading text-4xl md:text-6xl font-extrabold leading-[1.05] tracking-tight mb-6">
+            <h1 className="font-heading text-4xl md:text-6xl font-extrabold leading-[1.05] md:leading-none tracking-tight mb-6">
               That page got lost in a refactor.
             </h1>
             <p className="text-lg leading-relaxed text-foreground-muted mb-10 max-w-2xl">
