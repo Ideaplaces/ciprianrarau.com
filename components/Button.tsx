@@ -26,7 +26,7 @@ export function Button({
   className?: string;
 }) {
   const base =
-    'inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background';
+    'inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md transition-colors focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-background';
   const cls = `${base} ${styles[variant]} ${className}`;
   if (external) {
     return (

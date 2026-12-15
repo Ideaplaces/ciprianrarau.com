@@ -24,10 +24,10 @@ export default function BlogIndex() {
               <span className="inline-block h-px w-10 bg-secondary" />
               <span>Blog · {posts.length} posts</span>
             </div>
-            <h1 className="font-heading text-5xl md:text-6xl font-extrabold leading-[1.05] tracking-tight mb-6">
+            <h1 className="font-heading text-5xl md:text-6xl font-extrabold leading-[1.05] md:leading-none tracking-tight mb-6">
               Notes from the work.
             </h1>
-            <p className="text-lg md:text-xl leading-relaxed text-foreground-muted max-w-2xl">
+            <p className="text-lg md:text-xl leading-relaxed md:leading-7 text-foreground-muted max-w-2xl">
               Production stories, infrastructure decisions, and the patterns that show up across
               every company I build with. No theory. The blog is where the patterns get written
               down before they become products.

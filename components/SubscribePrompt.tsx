@@ -14,7 +14,7 @@ export function SubscribePrompt({ source }: { source: string }) {
       <h2 className="font-heading text-xl md:text-2xl font-extrabold tracking-tight mb-2">
         Get the next post by email
       </h2>
-      <p className="text-foreground-muted mb-5 leading-relaxed text-sm md:text-base">
+      <p className="text-foreground-muted mb-5 leading-relaxed md:leading-6 text-sm md:text-base">
         One email when a post lands, from chip@ciprianrarau.com. No drip, no
         marketing, unsubscribe anytime.
       </p>

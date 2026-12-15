@@ -167,7 +167,7 @@ export default function CVPage() {
             </div>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
               <div>
-                <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] tracking-tight mb-3">
+                <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] md:leading-none tracking-tight mb-3">
                   Ciprian (Chip) Rarau
                 </h1>
                 <p className="text-lg leading-relaxed text-foreground-muted max-w-2xl">

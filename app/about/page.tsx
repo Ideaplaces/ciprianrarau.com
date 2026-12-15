@@ -24,7 +24,7 @@ export default function AboutPage() {
               <span className="inline-block h-px w-10 bg-secondary" />
               <span>About</span>
             </div>
-            <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] tracking-tight mb-8">
+            <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] md:leading-none tracking-tight mb-8">
               25 years, one instinct.
             </h1>
             <div className="space-y-5 text-lg leading-relaxed text-foreground-muted">

@@ -71,17 +71,17 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 <span aria-hidden="true">·</span>
                 <span>{post.readingMinutes} min read</span>
               </div>
-              <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] tracking-tight mb-6">
+              <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] md:leading-none tracking-tight mb-6">
                 {post.frontmatter.title}
               </h1>
               {post.frontmatter.excerpt && (
-                <p className="text-lg md:text-xl leading-relaxed text-foreground-muted max-w-2xl">
+                <p className="text-lg md:text-xl leading-relaxed md:leading-7 text-foreground-muted max-w-2xl">
                   {post.frontmatter.excerpt}
                 </p>
               )}
             </header>
             <div
-              className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h3:mt-8 prose-h3:mb-3 prose-pre:bg-clay-900 prose-pre:text-clay-50 prose-code:before:content-none prose-code:after:content-none prose-img:rounded-lg prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
+              className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h3:mt-8 prose-h3:mb-3 prose-pre:bg-clay-900 prose-pre:text-clay-50 prose-code:before:content-none prose-code:after:content-none prose-img:rounded-lg prose-a:text-primary prose-a:no-underline prose-a:hover:underline"
               dangerouslySetInnerHTML={{ __html: html }}
             />
             {post.frontmatter.tags && post.frontmatter.tags.length > 0 && (

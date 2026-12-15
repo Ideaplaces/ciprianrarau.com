@@ -73,7 +73,7 @@ export function NewsletterForm({
         required
         autoComplete="email"
         placeholder="you@example.com"
-        className="flex-1 px-4 py-3 bg-background border border-border rounded-md text-foreground placeholder:text-foreground-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+        className="flex-1 px-4 py-3 bg-background border border-border rounded-md text-foreground placeholder:text-foreground-muted focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
       />
       <button
         type="submit"

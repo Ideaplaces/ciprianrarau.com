@@ -44,10 +44,10 @@ export default async function ProjectsPage() {
               <span className="inline-block h-px w-10 bg-secondary" />
               <span>Projects</span>
             </div>
-            <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] tracking-tight mb-8 max-w-3xl">
+            <h1 className="font-heading text-4xl md:text-5xl font-extrabold leading-[1.1] md:leading-none tracking-tight mb-8 max-w-3xl">
               The IdeaPlaces portfolio.
             </h1>
-            <p className="text-lg md:text-xl leading-relaxed text-foreground-muted max-w-2xl">
+            <p className="text-lg md:text-xl leading-relaxed md:leading-7 text-foreground-muted max-w-2xl">
               Each one started as a pattern I kept hitting across multiple
               companies. Three instances of the same problem becomes a product.
               This list is the live source from{' '}
