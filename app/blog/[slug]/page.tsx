@@ -81,7 +81,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               )}
             </header>
             <div
-              className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h3:mt-8 prose-h3:mb-3 prose-pre:bg-clay-900 prose-pre:text-clay-50 prose-code:before:content-none prose-code:after:content-none prose-img:rounded-lg prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
+              className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h3:mt-8 prose-h3:mb-3 prose-pre:bg-clay-900 prose-pre:text-clay-50 prose-code:before:content-none prose-code:after:content-none prose-img:rounded-lg prose-a:text-primary prose-a:no-underline prose-a:hover:underline"
               dangerouslySetInnerHTML={{ __html: html }}
             />
             {post.frontmatter.tags && post.frontmatter.tags.length > 0 && (

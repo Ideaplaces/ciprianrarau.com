@@ -55,7 +55,7 @@ export function ContactForm() {
   }
 
   const fieldCls =
-    'w-full px-4 py-3 bg-surface border border-border rounded-md text-foreground placeholder:text-foreground-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors';
+    'w-full px-4 py-3 bg-surface border border-border rounded-md text-foreground placeholder:text-foreground-muted focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-primary transition-colors';
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">

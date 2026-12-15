@@ -58,7 +58,7 @@ export function ProjectCarousel() {
                   isHovered ? 'translate-y-0' : 'translate-y-0'
                 }`}
               >
-                <div className="bg-background/95 backdrop-blur-sm rounded-lg p-4 shadow-lg">
+                <div className="bg-background/95 backdrop-blur-xs rounded-lg p-4 shadow-lg">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="font-heading font-bold text-base tracking-tight truncate">
@@ -120,7 +120,7 @@ export function ProjectCarousel() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-clay-900/90 via-clay-900/40 to-transparent" />
             <div className="absolute bottom-3 left-3 right-3">
-              <div className="bg-background/95 backdrop-blur-sm rounded-lg p-3">
+              <div className="bg-background/95 backdrop-blur-xs rounded-lg p-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <h3 className="font-heading font-bold text-sm tracking-tight truncate">
