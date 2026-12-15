@@ -52,7 +52,8 @@
     "tsx": "^4.23.13",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.75.0",
-    "vitest": "^4.1.8"
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@tailwindcss/typography": {
