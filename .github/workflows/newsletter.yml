@@ -8,6 +8,11 @@ name: Newsletter
 on:
   schedule:
     - cron: '20 * * * *'
+  # Chip's merge of a TourCockpit news issue sends it now, not at the next
+  # scheduled run, which GitHub fires irregularly.
+  push:
+    branches: [main]
+    paths: ['content/newsletter/**']
   workflow_dispatch:
     inputs:
       slug:
