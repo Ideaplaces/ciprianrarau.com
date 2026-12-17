@@ -21,11 +21,14 @@ export const SITE_URLS = {
 
 export const ALL_LISTS = Object.keys(SITE_URLS);
 
+/** Lists a post never mails: the tourcockpit list hears about posts in the TourCockpit news issue (issue.mjs). */
+export const ISSUE_LISTS = ['tourcockpit'];
+
 /** The lists a post is announced to: ciprianrarau first, then its sites, known ones only, once each. */
 export function listsForPost(sites) {
   const out = ['ciprianrarau'];
   for (const s of sites ?? []) {
-    if (s in SITE_URLS && !out.includes(s)) out.push(s);
+    if (s in SITE_URLS && !ISSUE_LISTS.includes(s) && !out.includes(s)) out.push(s);
   }
   return out;
 }

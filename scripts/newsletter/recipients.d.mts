@@ -15,6 +15,7 @@ export interface Recipient {
   allLists?: string[];
 }
 
+export const ISSUE_LISTS: string[];
 export function listsForPost(sites: readonly string[] | undefined): string[];
 export function recipientsFrom(rows: readonly SubscriberRow[], lists: readonly string[]): Recipient[];
 export function postUrlFor(recipient: Recipient, slug: string): string;

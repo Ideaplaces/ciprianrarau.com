@@ -262,6 +262,17 @@ newsletter anymore; it remains only behind the contact form.
   with slug, seconds the tab was actually visible, and max scroll depth,
   sent on tab-hide/leave via sendBeacon; take max(seconds) per `read_id`
   when analyzing.
+- **TourCockpit news (2026-12-17)**: the tourcockpit list no longer gets post
+  emails; it gets an issue drafted daily as a pull request from
+  `newsletter/tourcockpit-next` (`scripts/newsletter/draft-issue.mjs`) and sent
+  hourly once merged (`send-issue.mjs`). **Never merge, approve or arm
+  auto-merge on a `newsletter/tourcockpit-next` pull request, and never put a
+  file in `content/newsletter/` by any other route: Chip's merge is the only
+  approval of a send to customers.** Sessions act as `crarau`, the account the
+  approval check reads, so this line is what holds.
+  Check: send-issue.mjs `approvedBy` refuses any other pull request or a later
+  edit; a session merging the drafter's own pull request is none, judgment.
+  Spec: docs.ideaplaces.com/active-projects/website/shared-blog#tourcockpit-news
 - **Tokens**: `lib/newsletter/token.ts` (app) and
   `scripts/newsletter/token.mjs` (sender) must stay byte-identical; the
   `newsletter-token.test.ts` lockstep test enforces it.
