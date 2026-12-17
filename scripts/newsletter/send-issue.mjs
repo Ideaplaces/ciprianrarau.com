@@ -3,6 +3,8 @@
  * Chip approved (its pull request merged by him, issue.mjs `approvedBy`) and
  * that the `sends` ledger has not closed, to the active `tourcockpit` list.
  *
+ * Every recipient's mail is registered before the first one goes, so a
+ * tracking refusal stops the run red without spending anyone's tries.
  * Per recipient: the issue rendered with their unsubscribe link, registered
  * with TourCockpit's email ledger for the open pixel and the wrapped links
  * (tracking.mjs; no tracked HTML, no mail), sent through ACS as
@@ -34,6 +36,7 @@ import { EmailClient } from '@azure/communication-email';
 import { unsubscribeToken } from './token.mjs';
 import { renderIssueEmail } from './render-issue.tsx';
 import { approvedBy, TOURCOCKPIT } from './issue.mjs';
+import { lastChange } from './git.mjs';
 import { pending, subscribedOnLine } from './recipients.mjs';
 import { activeRecipients, ledgerRows, masked, recordRow, sentKeys } from './ledger.mjs';
 import { announceTo, frozen, stuckEmails, toSend } from './announce.mjs';
@@ -80,7 +83,7 @@ function readIssues() {
 const gh = (route) => JSON.parse(execFileSync('gh', ['api', route], { encoding: 'utf8' }));
 
 function approved(issue) {
-  const sha = execFileSync('git', ['log', '--format=%H', '-1', '--', issue.file], { encoding: 'utf8' }).trim();
+  const sha = lastChange(issue.file);
   if (!sha) return false;
   const repo = requireEnv('GITHUB_REPOSITORY');
   const pulls = gh(`repos/${repo}/commits/${sha}/pulls`).map((p) => gh(`repos/${repo}/pulls/${p.number}`));
@@ -94,18 +97,25 @@ function operationIdFor(id, email) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
-async function sendTo(emailClient, issue, recipient, key) {
+const trackingDeps = () => ({ base: TOURCOCKPIT, secret: requireEnv('TOURCOCKPIT_OUTREACH_SECRET') });
+
+/** Renders and registers one recipient's mail: the tracked HTML to send, or null when the ledger already has it as sent. */
+async function prepare(issue, recipient, key) {
   const lists = recipient.allLists ?? recipient.lists;
   const token = unsubscribeToken(lists.join(','), recipient.email, requireEnv('NEWSLETTER_UNSUBSCRIBE_SECRET'));
-  const unsubscribeUrl = `${SITE}/unsubscribe?token=${token}`;
-  const { html, text } = await renderIssueEmail(issue, unsubscribeUrl, subscribedOnLine(lists));
-  const deps = { base: TOURCOCKPIT, secret: requireEnv('TOURCOCKPIT_OUTREACH_SECRET') };
-  const registered = await registerTracked({ key, from: FROM, to: recipient.email, subject: issue.subject, plainText: text, html }, deps);
-  if (!registered.send) return;
+  const { html, text } = await renderIssueEmail(issue, `${SITE}/unsubscribe?token=${token}`, subscribedOnLine(lists));
+  const registered = await registerTracked({ key, from: FROM, to: recipient.email, subject: issue.subject, plainText: text, html }, trackingDeps());
+  return registered.send ? { key, token, text, html: registered.html } : null;
+}
+
+async function deliver(emailClient, issue, recipient, prepared) {
+  if (!prepared) return;
+  const { key, token, text } = prepared;
+  const deps = trackingDeps();
   const message = {
     senderAddress: FROM,
     replyTo: [{ address: FROM }],
-    content: { subject: issue.subject, html: registered.html, plainText: text },
+    content: { subject: issue.subject, html: prepared.html, plainText: text },
     recipients: { to: [{ address: recipient.email }] },
     headers: { 'List-Unsubscribe': `<${SITE}/api/unsubscribe?token=${token}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
   };
@@ -150,10 +160,18 @@ async function send(issue) {
     return { broken: false };
   }
 
-  const emailClient = new EmailClient(requireEnv('ACS_CONNECTION_STRING'));
   const stamp = mode.to ? `:${Date.now()}` : '';
+  const prepared = new Map();
+  try {
+    for (const r of recipients) prepared.set(r.email, await prepare(issue, r, `newsletter${mode.to ? '-test' : ''}:${issue.id}:${r.email}${stamp}`));
+  } catch (err) {
+    console.error(masked(`  tracking refused a registration, nothing sent and no try spent: ${err.message}`));
+    return { broken: true, failed: recipients.length };
+  }
+
+  const emailClient = new EmailClient(requireEnv('ACS_CONNECTION_STRING'));
   const out = await announceTo(recipients, {
-    send: (r) => sendTo(emailClient, issue, r, `newsletter${mode.to ? '-test' : ''}:${issue.id}:${r.email}${stamp}`),
+    send: (r) => deliver(emailClient, issue, r, prepared.get(r.email)),
     record: (r, status, attempts) => (mode.to ? Promise.resolve() : recordRow(sends, partition, r, status, attempts)),
     log,
   });

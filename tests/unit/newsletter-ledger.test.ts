@@ -9,5 +9,6 @@ describe('masked', () => {
     expect(line).not.toMatch(/@/);
     expect(line).toMatch(/^  sent to subscriber-[0-9a-f]{8} \(tourcockpit\), stuck: subscriber-[0-9a-f]{8}$/);
     expect(masked('a@example.com')).toBe(masked('A@example.com'));
+    expect(masked('sent to a@例子.公司')).toMatch(/^sent to subscriber-[0-9a-f]{8}$/);
   });
 });

@@ -114,18 +114,23 @@ async function main() {
   const now = new Date();
   const since = await lastIssueAt(sends);
   const candidates = issueCandidates({ feed, posts: readPublishedPosts(path.join('content', 'blog')), covered: coveredIds(onMain), floor: FLOOR, now });
+  const owner = requireEnv('GITHUB_REPOSITORY').split('/')[0];
+  const ours = (prs) => prs.filter((p) => p.headRepositoryOwner?.login === owner);
+  const [open] = ours(JSON.parse(run('gh', ['pr', 'list', '--head', BRANCH, '--state', 'open', '--json', 'number,url,commits,files,labels,headRepositoryOwner'])));
+  const draftFile = open?.files.map((f) => f.path).find((p) => p.startsWith(`${ISSUE_DIR}/`));
+  if (open && !open.labels.some((l) => l.name === ASKED)) {
+    git('fetch', '-q', 'origin', BRANCH);
+    const items = coveredIds([git('show', `origin/${BRANCH}:${draftFile}`)]).size;
+    await ask(open, draftFile, items, since, subscribers);
+  }
   if (!issueDue({ count: candidates.length, lastIssueAt: since, now })) {
     console.log(`No issue due: ${candidates.length} new item(s) since ${since.toISOString().slice(0, 10)}.`);
     return;
   }
   const markdown = issueMarkdown(candidates);
 
-  const owner = requireEnv('GITHUB_REPOSITORY').split('/')[0];
-  const ours = (prs) => prs.filter((p) => p.headRepositoryOwner?.login === owner);
-  const [open] = ours(JSON.parse(run('gh', ['pr', 'list', '--head', BRANCH, '--state', 'open', '--json', 'number,url,commits,files,labels,headRepositoryOwner'])));
   if (open) {
-    const file = open.files.map((f) => f.path).find((p) => p.startsWith(`${ISSUE_DIR}/`));
-    if (!open.labels.some((l) => l.name === ASKED)) await ask(open, file, candidates.length, since, subscribers);
+    const file = draftFile;
     const authors = open.commits.at(-1)?.authors?.map((a) => a.login) ?? [];
     if (!authors.some((login) => login.startsWith('ideaplaces-clips'))) {
       console.log(`Draft ${open.url} was edited by ${authors.join(', ') || 'someone'}; left alone.`);
