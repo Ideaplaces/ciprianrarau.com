@@ -72,8 +72,9 @@ describe('issueCandidates', () => {
 
 describe('issueDue', () => {
   const day = 24 * 60 * 60 * 1000;
-  it('is due at three items', () => {
+  it('is due at three items or more', () => {
     expect(issueDue({ count: 3, lastIssueAt: new Date(NOW.getTime() - 2 * day), now: NOW })).toBe(true);
+    expect(issueDue({ count: 4, lastIssueAt: new Date(NOW.getTime() - 2 * day), now: NOW })).toBe(true);
   });
   it('is due with one item once a month has passed', () => {
     expect(issueDue({ count: 1, lastIssueAt: new Date(NOW.getTime() - 30 * day), now: NOW })).toBe(true);
@@ -130,6 +131,7 @@ describe('approvedBy', () => {
   it('refuses a merge by anyone else, or no merge', () => {
     expect(approvedBy([draft({ merged_by: { login: 'github-actions[bot]' } })], SHA)).toBe(false);
     expect(approvedBy([draft({ merged_at: null, merged_by: null })], SHA)).toBe(false);
+    expect(approvedBy([draft({ merged_at: null })], SHA)).toBe(false);
     expect(approvedBy([], SHA)).toBe(false);
   });
 
@@ -147,7 +149,28 @@ describe('approvedBy', () => {
   });
 });
 
+describe('the same entry twice in the feed', () => {
+  it('is one item, so it cannot make an issue due on its own', () => {
+    const got = issueCandidates({ feed: [entry('a'), entry('a')], posts: [], covered: new Set(), floor: FLOOR, now: NOW });
+    expect(got.map((c) => c.id)).toEqual(['whats-new:a']);
+  });
+});
+
+describe('a title with brackets', () => {
+  it('stays one link in the draft', () => {
+    const md = issueMarkdown(issueCandidates({ feed: [entry('b', { title: 'Pickups [beta] on the board' })], posts: [], covered: new Set(), floor: FLOOR, now: NOW }));
+    expect(md).toContain('## [Pickups \\[beta\\] on the board](https://tourcockpit.com/whats-new/b)');
+  });
+});
+
 describe('tracked', () => {
+  it('puts the tags before a fragment, so the page still scrolls to it', () => {
+    expect(tracked('<a href="https://tourcockpit.com/help/board#cash">x</a>', 'i')).toBe(
+      '<a href="https://tourcockpit.com/help/board?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=i#cash">x</a>',
+    );
+  });
+
+
   it('tags TourCockpit links with the issue, and leaves the unsubscribe alone', () => {
     expect(tracked('<a href="https://tourcockpit.com/whats-new/a">x</a><a href="https://ciprianrarau.com/unsubscribe?token=t">u</a>', 'tourcockpit-2026-12-17')).toBe(
       '<a href="https://tourcockpit.com/whats-new/a?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=tourcockpit-2026-12-17">x</a><a href="https://ciprianrarau.com/unsubscribe?token=t">u</a>',

@@ -38,7 +38,12 @@ describe('the issue email', () => {
     const { text } = await renderIssueEmail(issue, UNSUBSCRIBE, 'tourcockpit.com');
     expect(text).toContain('The cash box says what is left\nhttps://tourcockpit.com/whats-new/cash-box');
     expect(text).not.toContain('![');
+    expect(text).not.toContain('changelog/images/cash.png');
     expect(text).toContain(`Unsubscribe: ${UNSUBSCRIBE}`);
+  });
+
+  it('writes a bracketed title out plainly', () => {
+    expect(plainText('## [Pickups \\[beta\\]](https://tourcockpit.com/whats-new/b)')).toBe('Pickups [beta]\nhttps://tourcockpit.com/whats-new/b');
   });
 
   it('turns an inline link into its words and its address', () => {

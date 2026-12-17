@@ -58,8 +58,9 @@ export function issueCandidates({ feed, posts, covered, floor, now }) {
       image: e.image,
       url: e.url,
     }));
+  const seen = new Set();
   return [...fromPosts, ...fromFeed]
-    .filter((c) => !covered.has(c.id))
+    .filter((c) => !covered.has(c.id) && !seen.has(c.id) && seen.add(c.id))
     .sort((a, b) => a.rank - b.rank || (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id.localeCompare(b.id)));
 }
 
@@ -82,13 +83,15 @@ export function issueMarkdown(candidates, max = MAX_ITEMS) {
     '---',
   ];
   const items = shown.flatMap((c) => [
-    `## [${c.title}](${c.url})`,
+    `## [${linkText(c.title)}](${c.url})`,
     ...(c.image ? [`![${c.image.alt}](${c.image.src})`] : []),
     ...(c.summary ? [c.summary] : []),
   ]);
   const tail = more > 0 ? [`And ${more} more change${more === 1 ? '' : 's'} on [What's new](${TOURCOCKPIT}/whats-new).`] : [];
   return [head.join('\n'), 'What changed in TourCockpit since the last email.', ...items, ...tail].join('\n\n') + '\n';
 }
+
+const linkText = (text) => text.replace(/([[\]])/g, '\\$1');
 
 /** Every item the given issues covered. */
 export function coveredIds(markdowns) {
@@ -120,5 +123,5 @@ export function approvedBy(pulls, sha) {
 /** TourCockpit links tagged with the issue, so a read shows up in TourCockpit's analytics. */
 export function tracked(html, campaign) {
   const utm = `utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=${campaign}`;
-  return html.replace(/href="(https:\/\/tourcockpit\.com[^"]*)"/g, (_, url) => `href="${url}${url.includes('?') ? '&amp;' : '?'}${utm}"`);
+  return html.replace(/href="(https:\/\/tourcockpit\.com[^"#]*)(#[^"]*)?"/g, (_, url, hash = '') => `href="${url}${url.includes('?') ? '&amp;' : '?'}${utm}${hash}"`);
 }

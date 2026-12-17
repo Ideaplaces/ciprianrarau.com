@@ -11,8 +11,9 @@ export type Issue = { id: string; subject: string; markdown: string };
 export function plainText(markdown: string): string {
   return markdown
     .replace(/^!\[[^\]]*\]\([^)]+\)\s*$/gm, '')
-    .replace(/^## \[([^\]]+)\]\(([^)]+)\)$/gm, '$1\n$2')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
+    .replace(/^## \[((?:\\.|[^\]\\])+)\]\(([^)]+)\)$/gm, '$1\n$2')
+    .replace(/\[((?:\\.|[^\]\\])+)\]\(([^)]+)\)/g, '$1 ($2)')
+    .replace(/\\([[\]])/g, '$1')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
