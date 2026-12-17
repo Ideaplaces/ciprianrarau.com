@@ -18,7 +18,7 @@
  *   npx tsx scripts/newsletter/send-issue.mjs --auto --dry-run            # who would get what, preview HTML
  *
  * Env: ACS_CONNECTION_STRING, NEWSLETTER_STORAGE_CONNECTION_STRING,
- *      NEWSLETTER_UNSUBSCRIBE_SECRET, TOURCOCKPIT_JOBS_SECRET,
+ *      NEWSLETTER_UNSUBSCRIBE_SECRET, TOURCOCKPIT_OUTREACH_SECRET,
  *      GH_TOKEN and GITHUB_REPOSITORY (the approval check)
  *
  * Spec: docs.ideaplaces.com/active-projects/website/shared-blog#tourcockpit-news
@@ -35,9 +35,9 @@ import { unsubscribeToken } from './token.mjs';
 import { renderIssueEmail } from './render-issue.tsx';
 import { approvedBy, TOURCOCKPIT } from './issue.mjs';
 import { pending, subscribedOnLine } from './recipients.mjs';
-import { activeRecipients, ledgerRows, recordRow, sentKeys } from './ledger.mjs';
+import { activeRecipients, ledgerRows, masked, recordRow, sentKeys } from './ledger.mjs';
 import { announceTo, frozen, stuckEmails, toSend } from './announce.mjs';
-import { recordOutcome, registerTracked } from './tracking.mjs';
+import { checkTracking, recordOutcome, registerTracked } from './tracking.mjs';
 
 const SITE = 'https://ciprianrarau.com';
 const FROM = 'chip@ciprianrarau.com';
@@ -50,6 +50,7 @@ const opt = (name) => {
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : null;
 };
 const mode = { auto: flag('auto'), id: opt('id'), to: opt('to'), dryRun: flag('dry-run') };
+
 
 function requireEnv(name) {
   const v = process.env[name];
@@ -76,12 +77,17 @@ function readIssues() {
     });
 }
 
+const gh = (route) => JSON.parse(execFileSync('gh', ['api', route], { encoding: 'utf8' }));
+
 function approved(issue) {
-  const sha = execFileSync('git', ['log', '--diff-filter=A', '--format=%H', '-1', '--', issue.file], { encoding: 'utf8' }).trim();
+  const sha = execFileSync('git', ['log', '--format=%H', '-1', '--', issue.file], { encoding: 'utf8' }).trim();
   if (!sha) return false;
-  const pulls = JSON.parse(execFileSync('gh', ['api', `repos/${requireEnv('GITHUB_REPOSITORY')}/commits/${sha}/pulls`], { encoding: 'utf8' }));
-  return approvedBy(pulls);
+  const repo = requireEnv('GITHUB_REPOSITORY');
+  const pulls = gh(`repos/${repo}/commits/${sha}/pulls`).map((p) => gh(`repos/${repo}/pulls/${p.number}`));
+  return approvedBy(pulls, sha);
 }
+
+const log = (line) => console.log(masked(line));
 
 function operationIdFor(id, email) {
   const hex = crypto.createHash('sha256').update(`issue\n${id}\n${email}`).digest('hex');
@@ -93,7 +99,7 @@ async function sendTo(emailClient, issue, recipient, key) {
   const token = unsubscribeToken(lists.join(','), recipient.email, requireEnv('NEWSLETTER_UNSUBSCRIBE_SECRET'));
   const unsubscribeUrl = `${SITE}/unsubscribe?token=${token}`;
   const { html, text } = await renderIssueEmail(issue, unsubscribeUrl, subscribedOnLine(lists));
-  const deps = { base: TOURCOCKPIT, secret: requireEnv('TOURCOCKPIT_JOBS_SECRET') };
+  const deps = { base: TOURCOCKPIT, secret: requireEnv('TOURCOCKPIT_OUTREACH_SECRET') };
   const registered = await registerTracked({ key, from: FROM, to: recipient.email, subject: issue.subject, plainText: text, html }, deps);
   if (!registered.send) return;
   const message = {
@@ -109,10 +115,10 @@ async function sendTo(emailClient, issue, recipient, key) {
     result = await poller.pollUntilDone();
     if (result.status !== 'Succeeded') throw new Error(`ACS status ${result.status}: ${result.error?.message ?? ''}`);
   } catch (err) {
-    await recordOutcome({ key, outcome: 'failed', error: String(err.message) }, deps).catch((e) => console.warn(`  outcome not recorded for ${recipient.email}: ${e.message}`));
+    await recordOutcome({ key, outcome: 'failed', error: String(err.message) }, deps).catch((e) => console.warn(masked(`  outcome not recorded for ${recipient.email}: ${e.message}`)));
     throw err;
   }
-  await recordOutcome({ key, outcome: 'sent', providerMessageId: result.id }, deps).catch((e) => console.warn(`  delivered to ${recipient.email}, outcome not recorded: ${e.message}`));
+  await recordOutcome({ key, outcome: 'sent', providerMessageId: result.id }, deps).catch((e) => console.warn(masked(`  delivered to ${recipient.email}, outcome not recorded: ${e.message}`)));
 }
 
 async function send(issue) {
@@ -124,7 +130,7 @@ async function send(issue) {
     const all = await activeRecipients(subscribers, ['tourcockpit']);
     let ledger = await ledgerRows(sends, partition);
     const stuck = stuckEmails(ledger);
-    if (stuck.length > 0) console.warn(`  ${stuck.length} left "sending" by a run that died, not retried: ${stuck.join(', ')}`);
+    if (stuck.length > 0) console.warn(masked(`  ${stuck.length} left "sending" by a run that died, not retried: ${stuck.join(', ')}`));
     if (!frozen(ledger)) {
       const queued = pending(all, new Set(ledger.map((row) => row.email)));
       if (!mode.dryRun) for (const r of queued) await recordRow(sends, partition, r, 'queued', 0);
@@ -136,7 +142,7 @@ async function send(issue) {
 
   console.log(`Issue: ${issue.id} ("${issue.subject}"), ${recipients.length} recipient(s)${mode.to ? ' (test send)' : ''}`);
   if (mode.dryRun) {
-    for (const r of recipients) console.log(`  would send to ${r.email}`);
+    for (const r of recipients) log(`  would send to ${r.email}`);
     const { html } = await renderIssueEmail(issue, `${SITE}/unsubscribe?token=preview`, 'tourcockpit.com');
     const previewPath = path.join(process.cwd(), `newsletter-preview-${issue.id}.html`);
     fs.writeFileSync(previewPath, html);
@@ -149,7 +155,7 @@ async function send(issue) {
   const out = await announceTo(recipients, {
     send: (r) => sendTo(emailClient, issue, r, `newsletter${mode.to ? '-test' : ''}:${issue.id}:${r.email}${stamp}`),
     record: (r, status, attempts) => (mode.to ? Promise.resolve() : recordRow(sends, partition, r, status, attempts)),
-    log: (line) => console.log(line),
+    log,
   });
   console.log(`Done: ${out.sent} sent, ${out.failed} failed${out.givenUp > 0 ? `, ${out.givenUp} given up` : ''}.`);
   if (!mode.to && out.complete) {
@@ -160,6 +166,10 @@ async function send(issue) {
 }
 
 async function main() {
+  if (!mode.dryRun) {
+    for (const name of ['ACS_CONNECTION_STRING', 'NEWSLETTER_UNSUBSCRIBE_SECRET', 'TOURCOCKPIT_OUTREACH_SECRET']) requireEnv(name);
+    if (mode.auto) for (const name of ['GH_TOKEN', 'GITHUB_REPOSITORY']) requireEnv(name);
+  }
   const issues = readIssues().filter((i) => i.list === 'tourcockpit');
   if (mode.id) {
     const issue = issues.find((i) => i.id === mode.id);
@@ -171,7 +181,8 @@ async function main() {
       console.error('--id sends only a test (--to) or a --dry-run; a real send goes through --auto after approval.');
       process.exit(1);
     }
-    await send(issue);
+    const out = await send(issue);
+    if (out.failed > 0) process.exit(1);
     return;
   }
   if (!mode.auto) {
@@ -179,8 +190,11 @@ async function main() {
     process.exit(1);
   }
   const done = await sentKeys(sends, 'issue');
+  const open = issues.filter((i) => !done.has(i.id));
+  if (open.length === 0) return;
+  if (!mode.dryRun) await checkTracking({ base: TOURCOCKPIT, secret: requireEnv('TOURCOCKPIT_OUTREACH_SECRET') });
   let red = false;
-  for (const issue of issues.filter((i) => !done.has(i.id))) {
+  for (const issue of open) {
     if (!approved(issue)) {
       console.error(`REFUSED ${issue.id}: it reached main without a pull request merged by Chip, so it is not approved.`);
       red = true;

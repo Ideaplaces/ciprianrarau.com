@@ -18,6 +18,10 @@ export const TOURCOCKPIT = 'https://tourcockpit.com';
 export const BLOG_SITE = 'https://ciprianrarau.com';
 export const MAX_ITEMS = 8;
 export const APPROVER = 'crarau';
+export const DRAFT_BRANCH = 'newsletter/tourcockpit-next';
+export const DRAFTER = 'github-actions[bot]';
+/** Posts before this went to the tourcockpit list as post emails, so an issue never repeats them. */
+export const POSTS_FROM = '2026-12-17';
 const DAY = 24 * 60 * 60 * 1000;
 const HOLD = DAY;
 const MONTH = 30 * DAY;
@@ -33,7 +37,7 @@ export function issueCandidates({ feed, posts, covered, floor, now }) {
   const fromPosts = posts
     .filter((p) => !p.frontmatter.draft && (p.frontmatter.sites ?? []).includes('tourcockpit'))
     .filter((p) => new Date(p.frontmatter.publishDate).getTime() + HOLD <= now.getTime())
-    .filter((p) => isoDay(p.frontmatter.publishDate) >= floor)
+    .filter((p) => isoDay(p.frontmatter.publishDate) >= (floor > POSTS_FROM ? floor : POSTS_FROM))
     .map((p) => ({
       id: `post:${p.slug}`,
       rank: RANK.post,
@@ -93,9 +97,24 @@ export function coveredIds(markdowns) {
   return out;
 }
 
-/** An issue is approved when a pull request that brought it to main was merged by Chip. */
-export function approvedBy(pulls) {
-  return pulls.some((p) => Boolean(p.merged_at) && p.merged_by?.login === APPROVER);
+/**
+ * An issue is approved when the commit that last touched it on main is the
+ * merge of the drafter's own pull request (opened by the workflow from
+ * DRAFT_BRANCH in this repository), merged by Chip. `pulls` are full pull
+ * requests (GET /pulls/<n>: the list under /commits/<sha>/pulls has no
+ * `merged_by`). An issue edited on main after its merge, or brought in by any
+ * other pull request, is not approved.
+ */
+export function approvedBy(pulls, sha) {
+  return pulls.some(
+    (p) =>
+      Boolean(p.merged_at) &&
+      p.merged_by?.login === APPROVER &&
+      p.merge_commit_sha === sha &&
+      p.user?.login === DRAFTER &&
+      p.head?.ref === DRAFT_BRANCH &&
+      p.head?.repo?.full_name === p.base?.repo?.full_name,
+  );
 }
 
 /** TourCockpit links tagged with the issue, so a read shows up in TourCockpit's analytics. */

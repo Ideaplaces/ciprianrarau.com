@@ -7,7 +7,13 @@
  * Spec: docs.ideaplaces.com/active-projects/website/shared-blog
  */
 
+import crypto from 'node:crypto';
 import { ALL_LISTS, recipientsFrom } from './recipients.mjs';
+
+/** A log line with each address replaced by a stable tag: the send runs on a public repository. */
+export function masked(line) {
+  return String(line).replace(/[^\s@(),:]+@[^\s@(),:]+\.[a-z]{2,}/gi, (email) => `subscriber-${crypto.createHash('sha256').update(email.toLowerCase()).digest('hex').slice(0, 8)}`);
+}
 
 /**
  * One recipient per address across `lists`. Every list is read, not only

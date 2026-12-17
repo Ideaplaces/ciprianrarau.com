@@ -13,6 +13,8 @@
  *   repository is public);
  * - an open draft whose last commit is the drafter's: rewrites it with the
  *   new items folded in, quietly;
+ * - an open draft without the `asked-on-discord` label (the post failed
+ *   last time): asks again, then labels it;
  * - an open draft Chip edited: left alone.
  *
  * Usage: npx tsx scripts/newsletter/draft-issue.mjs [--dry-run]
@@ -26,11 +28,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { TableClient } from '@azure/data-tables';
-import { coveredIds, issueCandidates, issueDue, issueMarkdown, TOURCOCKPIT } from './issue.mjs';
+import { coveredIds, DRAFT_BRANCH, issueCandidates, issueDue, issueMarkdown, TOURCOCKPIT } from './issue.mjs';
 import { readPublishedPosts } from './posts.mjs';
 
 export const FLOOR = '2026-12-01';
-const BRANCH = 'newsletter/tourcockpit-next';
+const BRANCH = DRAFT_BRANCH;
+const ASKED = 'asked-on-discord';
 const BOT = { name: 'github-actions[bot]', email: '41898282+github-actions[bot]@users.noreply.github.com' };
 const CHIP_DISCORD = '908834861526175844';
 const ISSUE_DIR = path.join('content', 'newsletter');
@@ -83,7 +86,22 @@ function commitDraft(file, markdown, message) {
   git('push', '-q', '--force', 'origin', `HEAD:refs/heads/${BRANCH}`);
 }
 
+async function ask(pr, file, count, since, subscribers) {
+  await postAsk({ pr: pr.url, file, count, since, subscribers });
+  if (dryRun) return;
+  run('gh', ['label', 'create', ASKED, '--force', '--color', 'ededed', '--description', 'The approval ask was posted to #subscribers']);
+  run('gh', ['pr', 'edit', String(pr.number), '--add-label', ASKED]);
+}
+
+function freshId(now) {
+  const day = `tourcockpit-${now.toISOString().slice(0, 10)}`;
+  let id = day;
+  for (let n = 2; fs.existsSync(path.join(ISSUE_DIR, `${id}.md`)); n++) id = `${day}-${n}`;
+  return id;
+}
+
 async function main() {
+  for (const name of ['GH_TOKEN', 'GITHUB_REPOSITORY', ...(dryRun ? [] : ['DISCORD_WEBHOOK_SUBSCRIBERS'])]) requireEnv(name);
   const storage = requireEnv('NEWSLETTER_STORAGE_CONNECTION_STRING');
   const subscribers = TableClient.fromConnectionString(storage, 'subscribers');
   const sends = TableClient.fromConnectionString(storage, 'sends');
@@ -102,14 +120,17 @@ async function main() {
   }
   const markdown = issueMarkdown(candidates);
 
-  const [open] = JSON.parse(run('gh', ['pr', 'list', '--head', BRANCH, '--state', 'open', '--json', 'number,url,commits,files']));
+  const owner = requireEnv('GITHUB_REPOSITORY').split('/')[0];
+  const ours = (prs) => prs.filter((p) => p.headRepositoryOwner?.login === owner);
+  const [open] = ours(JSON.parse(run('gh', ['pr', 'list', '--head', BRANCH, '--state', 'open', '--json', 'number,url,commits,files,labels,headRepositoryOwner'])));
   if (open) {
+    const file = open.files.map((f) => f.path).find((p) => p.startsWith(`${ISSUE_DIR}/`));
+    if (!open.labels.some((l) => l.name === ASKED)) await ask(open, file, candidates.length, since, subscribers);
     const authors = open.commits.at(-1)?.authors?.map((a) => a.login) ?? [];
     if (!authors.includes('github-actions[bot]') && !authors.includes('github-actions')) {
       console.log(`Draft ${open.url} was edited by ${authors.join(', ') || 'someone'}; left alone.`);
       return;
     }
-    const file = open.files.map((f) => f.path).find((p) => p.startsWith(`${ISSUE_DIR}/`));
     git('fetch', '-q', 'origin', BRANCH);
     git('checkout', '-q', '-B', BRANCH, `origin/${BRANCH}`);
     if (fs.readFileSync(file, 'utf8') === markdown) {
@@ -122,7 +143,7 @@ async function main() {
     return;
   }
 
-  const id = `tourcockpit-${now.toISOString().slice(0, 10)}`;
+  const id = freshId(now);
   const file = path.join(ISSUE_DIR, `${id}.md`);
   if (dryRun) {
     console.log(`Would open a draft ${file} with ${candidates.length} item(s):\n\n${markdown}`);
@@ -130,7 +151,7 @@ async function main() {
   }
   git('checkout', '-q', '-B', BRANCH);
   commitDraft(file, markdown, `TourCockpit news: ${candidates.length} items`);
-  const pr = run('gh', [
+  const url = run('gh', [
     'pr', 'create', '--base', 'main', '--head', BRANCH,
     '--title', `TourCockpit news: ${candidates.length} items`,
     '--body', [
@@ -143,8 +164,9 @@ async function main() {
       'Spec: https://docs.ideaplaces.com/active-projects/website/shared-blog#tourcockpit-news',
     ].join('\n'),
   ]);
-  console.log(`Opened ${pr}`);
-  await postAsk({ pr, file, count: candidates.length, since, subscribers });
+  console.log(`Opened ${url}`);
+  const [created] = ours(JSON.parse(run('gh', ['pr', 'list', '--head', BRANCH, '--state', 'open', '--json', 'number,url,headRepositoryOwner'])));
+  await ask(created, file, candidates.length, since, subscribers);
 }
 
 await main();

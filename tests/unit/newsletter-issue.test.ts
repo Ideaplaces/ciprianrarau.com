@@ -5,7 +5,7 @@ import { approvedBy, coveredIds, issueCandidates, issueDue, issueMarkdown, track
 // draft says, and who may approve it.
 // Spec: docs.ideaplaces.com/active-projects/website/shared-blog#tourcockpit-news
 
-const NOW = new Date('2026-12-17T15:00:00Z');
+const NOW = new Date('2026-12-20T15:00:00Z');
 const FLOOR = '2026-12-01';
 
 const entry = (slug: string, over: Record<string, unknown> = {}) => ({
@@ -22,7 +22,7 @@ const entry = (slug: string, over: Record<string, unknown> = {}) => ({
 
 const post = (slug: string, over: Record<string, unknown> = {}) => ({
   slug,
-  frontmatter: { title: `Post ${slug}`, excerpt: `About ${slug}.`, publishDate: '2026-12-10', sites: ['tourcockpit'], ...over },
+  frontmatter: { title: `Post ${slug}`, excerpt: `About ${slug}.`, publishDate: '2026-12-18', sites: ['tourcockpit'], ...over },
 });
 
 describe('issueCandidates', () => {
@@ -42,10 +42,15 @@ describe('issueCandidates', () => {
     expect(got.map((c) => c.id)).toEqual(['whats-new:late']);
   });
 
+  it('never repeats a post from before 2026-12-17, which already reached the list as a post email', () => {
+    const got = issueCandidates({ feed: [], posts: [post('mailed', { publishDate: '2026-12-02' })], covered: new Set(), floor: FLOOR, now: NOW });
+    expect(got).toEqual([]);
+  });
+
   it('leaves a post out while it is still in its 24 hour hold, and a draft post always', () => {
     const got = issueCandidates({
       feed: [],
-      posts: [post('fresh', { publishDate: '2026-12-17T08:00:00Z' }), post('draft', { draft: true })],
+      posts: [post('fresh', { publishDate: '2026-12-20T08:00:00Z' }), post('draft', { draft: true })],
       covered: new Set(),
       floor: FLOOR,
       now: NOW,
@@ -106,11 +111,39 @@ describe('issueMarkdown', () => {
 });
 
 describe('approvedBy', () => {
-  it('approves only an issue merged by Chip through a pull request', () => {
-    expect(approvedBy([{ merged_at: '2026-12-17T10:00:00Z', merged_by: { login: 'crarau' } }])).toBe(true);
-    expect(approvedBy([{ merged_at: '2026-12-17T10:00:00Z', merged_by: { login: 'github-actions[bot]' } }])).toBe(false);
-    expect(approvedBy([{ merged_at: null, merged_by: null }])).toBe(false);
-    expect(approvedBy([])).toBe(false);
+  const REPO = { full_name: 'Ideaplaces/ciprianrarau.com' };
+  const SHA = 'abc123';
+  const draft = (over: Record<string, unknown> = {}) => ({
+    merged_at: '2026-12-17T10:00:00Z',
+    merged_by: { login: 'crarau' },
+    merge_commit_sha: SHA,
+    user: { login: 'github-actions[bot]' },
+    head: { ref: 'newsletter/tourcockpit-next', repo: REPO },
+    base: { repo: REPO },
+    ...over,
+  });
+
+  it("approves the drafter's own pull request, merged by Chip, when its merge is the file's last change", () => {
+    expect(approvedBy([draft()], SHA)).toBe(true);
+  });
+
+  it('refuses a merge by anyone else, or no merge', () => {
+    expect(approvedBy([draft({ merged_by: { login: 'github-actions[bot]' } })], SHA)).toBe(false);
+    expect(approvedBy([draft({ merged_at: null, merged_by: null })], SHA)).toBe(false);
+    expect(approvedBy([], SHA)).toBe(false);
+  });
+
+  it('refuses an issue a session brought in through its own pull request', () => {
+    expect(approvedBy([draft({ user: { login: 'crarau' }, head: { ref: 'feature/x', repo: REPO } })], SHA)).toBe(false);
+    expect(approvedBy([draft({ head: { ref: 'feature/x', repo: REPO } })], SHA)).toBe(false);
+  });
+
+  it('refuses a fork that named its branch like the drafter', () => {
+    expect(approvedBy([draft({ head: { ref: 'newsletter/tourcockpit-next', repo: { full_name: 'someone/ciprianrarau.com' } } })], SHA)).toBe(false);
+  });
+
+  it('refuses an issue changed on main after the approving merge', () => {
+    expect(approvedBy([draft()], 'a-later-commit')).toBe(false);
   });
 });
 

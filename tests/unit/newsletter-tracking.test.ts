@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { recordOutcome, registerTracked } from '../../scripts/newsletter/tracking.mjs';
+import { checkTracking, recordOutcome, registerTracked } from '../../scripts/newsletter/tracking.mjs';
 
 // The issue sender registers each mail with TourCockpit's email ledger and
 // sends the tracked HTML it gets back, or sends nothing.
@@ -28,6 +28,11 @@ describe('registerTracked', () => {
     await expect(registerTracked(payload, { base: 'b', secret: 'k', fetchImpl: reply(409, { error: 'different envelope' }) })).rejects.toThrow(/409/);
     await expect(registerTracked(payload, { base: 'b', secret: 'k', fetchImpl: reply(200, { status: 'queued' }) })).rejects.toThrow(/no tracked HTML/);
   });
+
+  it('names the refused field, so whoever reads the run log knows what to fix', async () => {
+    const refused = reply(400, { error: 'Invalid outreach email request', fields: [{ field: 'from', message: 'Sender must use tourcockpit.com, ideaplaces.com or ciprianrarau.com' }] });
+    await expect(registerTracked(payload, { base: 'b', secret: 'k', fetchImpl: refused })).rejects.toThrow('from: Sender must use tourcockpit.com, ideaplaces.com or ciprianrarau.com');
+  });
 });
 
 describe('recordOutcome', () => {
@@ -37,5 +42,16 @@ describe('recordOutcome', () => {
     const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(init.method).toBe('PATCH');
     expect(JSON.parse(init.body as string)).toEqual({ key: payload.key, outcome: 'sent', providerMessageId: 'm1' });
+  });
+});
+
+describe('checkTracking', () => {
+  it('asks the route for a dry run with a newsletter-shaped request, and throws on any refusal', async () => {
+    const ok = reply(200, { emailSendId: 'outreach-dry-run', status: 'queued', html: '<p>t</p>' });
+    await checkTracking({ base: 'https://tourcockpit.com', secret: 'k', fetchImpl: ok });
+    const [url, init] = ok.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://tourcockpit.com/api/jobs/outreach-email?dryRun=1');
+    expect(JSON.parse(init.body as string)).toMatchObject({ from: 'chip@ciprianrarau.com', html: expect.any(String) });
+    await expect(checkTracking({ base: 'b', secret: 'wrong', fetchImpl: reply(401, { error: 'Unauthorized' }) })).rejects.toThrow(/401/);
   });
 });

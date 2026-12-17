@@ -7,3 +7,4 @@ export function recordOutcome(
   outcome: { key: string; outcome: 'sent'; providerMessageId: string } | { key: string; outcome: 'failed'; error: string },
   deps: Deps,
 ): Promise<void>;
+export function checkTracking(deps: Deps): Promise<void>;

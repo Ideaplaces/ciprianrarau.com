@@ -40,7 +40,7 @@ import { renderNewPostEmail } from './render-email.tsx';
 import { dueForAnnouncement } from './due.mjs';
 import { listsForPost, pending, postUrlFor, subscribedOnLine } from './recipients.mjs';
 import { readPublishedPosts } from './posts.mjs';
-import { activeRecipients, ledgerRows, recordRow, sentKeys } from './ledger.mjs';
+import { activeRecipients, ledgerRows, masked, recordRow, sentKeys } from './ledger.mjs';
 import { announceTo, frozen, stuckEmails, toSend } from './announce.mjs';
 import crypto from 'node:crypto';
 
@@ -157,7 +157,7 @@ async function announce(post) {
     const all = await activeRecipients(subscribers, lists);
     let ledger = mode.force ? [] : await ledgerRowsFor(post.slug);
     const stuck = stuckEmails(ledger);
-    if (stuck.length > 0) console.warn(`  ${stuck.length} left "sending" by a run that died (may or may not have been mailed), not retried: ${stuck.join(', ')}`);
+    if (stuck.length > 0) console.warn(masked(`  ${stuck.length} left "sending" by a run that died (may or may not have been mailed), not retried: ${stuck.join(', ')}`));
     if (!frozen(ledger)) {
       // The announcement starts (or never got past queueing): fix the set now.
       const queued = pending(all, new Set(ledger.map((row) => row.email)));
@@ -172,7 +172,7 @@ async function announce(post) {
   console.log(`Recipients: ${recipients.length}${mode.to ? ' (test send)' : mode.force ? ' (forced, ledger ignored)' : ' not yet sent'}`);
 
   if (mode.dryRun) {
-    for (const r of recipients) console.log(`  would send to ${r.email} (${r.lists.join(', ')}) -> ${postUrlFor(r, post.slug)}`);
+    for (const r of recipients) console.log(masked(`  would send to ${r.email} (${r.lists.join(', ')}) -> ${postUrlFor(r, post.slug)}`));
     const previewPath = path.join(process.cwd(), `newsletter-preview-${post.slug}.html`);
     const token = unsubscribeToken('ciprianrarau', 'preview@example.com', secret);
     const { html } = await renderNewPostEmail(
@@ -189,7 +189,7 @@ async function announce(post) {
   const { sent, failed, givenUp, complete, broken } = await announceTo(recipients, {
     send: (recipient) => sendToRecipient(emailClient, secret, post, recipient),
     record: (recipient, status, attempts) => (mode.to ? Promise.resolve() : recordRecipient(post.slug, recipient, status, attempts)),
-    log: (line) => console.log(line),
+    log: (line) => console.log(masked(line)),
   });
   console.log(`Done: ${sent} sent, ${failed} failed${givenUp > 0 ? `, ${givenUp} given up` : ''}.`);
 

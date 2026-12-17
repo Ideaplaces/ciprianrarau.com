@@ -10,14 +10,17 @@
 
 const path = '/api/jobs/outreach-email';
 
-async function call(method, body, { base, secret, fetchImpl = fetch }) {
-  const res = await fetchImpl(`${base}${path}`, {
+async function call(method, body, { base, secret, fetchImpl = fetch }, query = '') {
+  const res = await fetchImpl(`${base}${path}${query}`, {
     method,
     headers: { 'content-type': 'application/json', 'x-jobs-secret': secret },
     body: JSON.stringify(body),
   });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`tracking ${method} answered ${res.status}: ${json.error ?? ''}`);
+  if (!res.ok) {
+    const fields = (json.fields ?? []).map((f) => `${f.field}: ${f.message}`).join('; ');
+    throw new Error(`tracking ${method} answered ${res.status}: ${json.error ?? ''}${fields ? ` (${fields})` : ''}`);
+  }
   return json;
 }
 
@@ -31,4 +34,11 @@ export async function registerTracked(payload, deps) {
 
 export async function recordOutcome(outcome, deps) {
   await call('PATCH', outcome, deps);
+}
+
+/** Before an issue's first send: the route takes this secret and this sender, and tracking is on. */
+export async function checkTracking(deps) {
+  const probe = { key: 'newsletter-check', from: 'chip@ciprianrarau.com', to: 'check@example.com', subject: 'check', plainText: 'check', html: '<html><body><a href="https://tourcockpit.com/">check</a></body></html>' };
+  const json = await call('POST', probe, deps, '?dryRun=1');
+  if (typeof json.html !== 'string') throw new Error('tracking check gave no tracked HTML');
 }
