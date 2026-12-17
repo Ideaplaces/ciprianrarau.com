@@ -34,7 +34,7 @@ import { readPublishedPosts } from './posts.mjs';
 export const FLOOR = '2026-12-01';
 const BRANCH = DRAFT_BRANCH;
 const ASKED = 'asked-on-discord';
-const BOT = { name: 'github-actions[bot]', email: '41898282+github-actions[bot]@users.noreply.github.com' };
+const BOT = { name: 'ideaplaces-clips[bot]', email: '338195297+ideaplaces-clips[bot]@users.noreply.github.com' };
 const CHIP_DISCORD = '908834861526175844';
 const ISSUE_DIR = path.join('content', 'newsletter');
 const dryRun = process.argv.includes('--dry-run');
@@ -127,7 +127,7 @@ async function main() {
     const file = open.files.map((f) => f.path).find((p) => p.startsWith(`${ISSUE_DIR}/`));
     if (!open.labels.some((l) => l.name === ASKED)) await ask(open, file, candidates.length, since, subscribers);
     const authors = open.commits.at(-1)?.authors?.map((a) => a.login) ?? [];
-    if (!authors.includes('github-actions[bot]') && !authors.includes('github-actions')) {
+    if (!authors.some((login) => login.startsWith('ideaplaces-clips'))) {
       console.log(`Draft ${open.url} was edited by ${authors.join(', ') || 'someone'}; left alone.`);
       return;
     }

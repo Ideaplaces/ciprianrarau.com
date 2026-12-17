@@ -117,7 +117,7 @@ describe('approvedBy', () => {
     merged_at: '2026-12-17T10:00:00Z',
     merged_by: { login: 'crarau' },
     merge_commit_sha: SHA,
-    user: { login: 'github-actions[bot]' },
+    user: { login: 'ideaplaces-clips[bot]' },
     head: { ref: 'newsletter/tourcockpit-next', repo: REPO },
     base: { repo: REPO },
     ...over,

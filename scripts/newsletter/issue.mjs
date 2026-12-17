@@ -19,7 +19,7 @@ export const BLOG_SITE = 'https://ciprianrarau.com';
 export const MAX_ITEMS = 8;
 export const APPROVER = 'crarau';
 export const DRAFT_BRANCH = 'newsletter/tourcockpit-next';
-export const DRAFTER = 'github-actions[bot]';
+export const DRAFTER = 'ideaplaces-clips[bot]';
 /** Posts before this went to the tourcockpit list as post emails, so an issue never repeats them. */
 export const POSTS_FROM = '2026-12-17';
 const DAY = 24 * 60 * 60 * 1000;
