@@ -1,0 +1,57 @@
+name: TourCockpit news draft
+
+# Drafts the next TourCockpit news issue as a pull request once one is due
+# (scripts/newsletter/draft-issue.mjs) and asks Chip on Discord. Nothing is
+# sent here: his merge is the approval, and newsletter.yml sends it.
+# Spec: docs.ideaplaces.com/active-projects/website/shared-blog#tourcockpit-news
+
+on:
+  schedule:
+    # 14:00 UTC, 9:00 AM Eastern in winter.
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: newsletter-issue
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft:
+    name: Draft TourCockpit news
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Draft the issue
+        run: npx tsx scripts/newsletter/draft-issue.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEWSLETTER_STORAGE_CONNECTION_STRING: ${{ secrets.NEWSLETTER_STORAGE_CONNECTION_STRING }}
+          DISCORD_WEBHOOK_SUBSCRIBERS: ${{ secrets.DISCORD_WEBHOOK_SUBSCRIBERS }}
+
+      - name: Discord CI status
+        if: always()
+        uses: Ideaplaces/discord-ci-status@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK_CHIP_LUCA }}
+          bot-token: ${{ secrets.DISCORD_BOT_TOKEN }}
+          status: ${{ job.status }}
+          title: TourCockpit news draft failed
+          footer: production | ciprianrarau.com
+          mention: "<@908834861526175844>"

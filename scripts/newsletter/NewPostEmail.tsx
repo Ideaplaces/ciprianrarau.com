@@ -19,7 +19,7 @@ import {
 // post screenshots are 1200 to 1600px wide and one unconstrained <img>
 // forces the 600px column open and Gmail stops wrapping text.
 
-const palette = {
+export const palette = {
   background: '#F5F4F1',
   card: '#FFFFFF',
   border: '#E4E1DB',
@@ -30,7 +30,7 @@ const palette = {
   codeBg: '#F7F5F2',
 };
 
-const markdownStyles = {
+export const markdownStyles = {
   p: { fontSize: '16px', lineHeight: '1.65', margin: '0 0 16px', color: palette.text },
   li: { fontSize: '16px', lineHeight: '1.65', color: palette.text },
   link: { color: palette.secondary },

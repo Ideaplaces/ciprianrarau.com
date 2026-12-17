@@ -22,18 +22,18 @@ const rows = [
 
 describe('listsForPost', () => {
   it('is ciprianrarau plus the post sites, once each, unknown names dropped', () => {
-    expect(listsForPost(['tourcockpit', 'ideaplaces', 'tourcockpit', 'medium'])).toEqual([
-      'ciprianrarau',
-      'tourcockpit',
-      'ideaplaces',
-    ]);
+    expect(listsForPost(['ideaplaces', 'ideaplaces', 'medium'])).toEqual(['ciprianrarau', 'ideaplaces']);
     expect(listsForPost(undefined)).toEqual(['ciprianrarau']);
+  });
+
+  it('never mails the tourcockpit list a post: its readers get the post in the TourCockpit news issue', () => {
+    expect(listsForPost(['tourcockpit', 'ideaplaces'])).toEqual(['ciprianrarau', 'ideaplaces']);
   });
 });
 
 describe('recipientsFrom', () => {
   it('sends a post on all three sites once to an address on all three lists', () => {
-    const r = recipientsFrom(rows, listsForPost(['ideaplaces', 'tourcockpit']));
+    const r = recipientsFrom(rows, ['ciprianrarau', 'ideaplaces', 'tourcockpit']);
     expect(r.map((x) => x.email)).toEqual(['ana@example.com', 'cat@example.com', 'ben@example.com']);
     expect(r[0].lists).toEqual(['ciprianrarau', 'ideaplaces', 'tourcockpit']);
   });
@@ -47,7 +47,7 @@ describe('recipientsFrom', () => {
   });
 
   it('orders recipients by the first list they are on, whatever order the rows came in', () => {
-    const r = recipientsFrom([...rows].reverse(), listsForPost(['ideaplaces', 'tourcockpit']));
+    const r = recipientsFrom([...rows].reverse(), ['ciprianrarau', 'ideaplaces', 'tourcockpit']);
     expect(r.map((x) => x.email)).toEqual(['ana@example.com', 'cat@example.com', 'ben@example.com']);
   });
 
@@ -90,7 +90,7 @@ describe('the sender names the same lists as the site', () => {
 
 describe('pending', () => {
   it('skips the addresses already in the ledger, so a rerun after a crash never sends twice', () => {
-    const r = recipientsFrom(rows, listsForPost(['ideaplaces', 'tourcockpit']));
+    const r = recipientsFrom(rows, ['ciprianrarau', 'ideaplaces', 'tourcockpit']);
     const left = pending(r, new Set(['ana@example.com', 'ben@example.com']));
     expect(left.map((x) => x.email)).toEqual(['cat@example.com']);
   });

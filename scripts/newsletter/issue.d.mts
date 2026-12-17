@@ -1,0 +1,30 @@
+export type FeedEntry = {
+  slug: string;
+  category: string;
+  title: string;
+  summary: string;
+  image: { src: string; alt: string } | null;
+  url: string;
+  publishedAt: string;
+  announcedAt: string;
+};
+export type IssuePost = { slug: string; frontmatter: Record<string, any> };
+export type Candidate = {
+  id: string;
+  rank: number;
+  date: string;
+  title: string;
+  summary: string;
+  image: { src: string; alt: string } | null;
+  url: string;
+};
+export const TOURCOCKPIT: string;
+export const BLOG_SITE: string;
+export const MAX_ITEMS: number;
+export const APPROVER: string;
+export function issueCandidates(input: { feed: any[]; posts: IssuePost[]; covered: Set<string>; floor: string; now: Date }): Candidate[];
+export function issueDue(input: { count: number; lastIssueAt: Date; now: Date }): boolean;
+export function issueMarkdown(candidates: Candidate[], max?: number): string;
+export function coveredIds(markdowns: string[]): Set<string>;
+export function approvedBy(pulls: { merged_at: string | null; merged_by: { login: string } | null }[]): boolean;
+export function tracked(html: string, campaign: string): string;

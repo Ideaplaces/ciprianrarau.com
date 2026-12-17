@@ -33,13 +33,14 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import matter from 'gray-matter';
 import { TableClient } from '@azure/data-tables';
 import { EmailClient } from '@azure/communication-email';
 import { unsubscribeToken } from './token.mjs';
 import { renderNewPostEmail } from './render-email.tsx';
 import { dueForAnnouncement } from './due.mjs';
-import { ALL_LISTS, listsForPost, pending, postUrlFor, recipientsFrom, subscribedOnLine } from './recipients.mjs';
+import { listsForPost, pending, postUrlFor, subscribedOnLine } from './recipients.mjs';
+import { readPublishedPosts } from './posts.mjs';
+import { activeRecipients, ledgerRows, recordRow, sentKeys } from './ledger.mjs';
 import { announceTo, frozen, stuckEmails, toSend } from './announce.mjs';
 import crypto from 'node:crypto';
 
@@ -82,75 +83,14 @@ const sends = TableClient.fromConnectionString(storageConn, 'sends');
 
 // ---------- posts ----------
 
-function publishedPosts() {
-  const now = Date.now();
-  return fs
-    .readdirSync(BLOG_DIR)
-    .filter((f) => f.endsWith('.md') || f.endsWith('.mdx'))
-    .map((f) => {
-      const slug = f.replace(/\.mdx?$/, '');
-      const { data, content } = matter(fs.readFileSync(path.join(BLOG_DIR, f), 'utf8'));
-      return { slug, frontmatter: data, content };
-    })
-    .filter((p) => !p.frontmatter.draft)
-    .filter((p) => new Date(p.frontmatter.publishDate).getTime() <= now)
-    .sort(
-      (a, b) =>
-        new Date(b.frontmatter.publishDate).getTime() -
-        new Date(a.frontmatter.publishDate).getTime(),
-    );
-}
+const publishedPosts = () => readPublishedPosts(BLOG_DIR);
 
-async function sentSlugs() {
-  const done = new Set();
-  for await (const row of sends.listEntities({
-    queryOptions: { filter: `PartitionKey eq 'post'` },
-  })) {
-    done.add(row.rowKey);
-  }
-  return done;
-}
+const sentSlugs = () => sentKeys(sends, 'post');
 
-// ---------- recipients ----------
+// ---------- ledger ----------
 
-async function activeRecipients(lists) {
-  // Every list, not only the post's: a recipient's unsubscribe link has to
-  // cover the lists this post did not go to.
-  const rows = [];
-  for (const list of ALL_LISTS) {
-    for await (const row of subscribers.listEntities({
-      queryOptions: { filter: `PartitionKey eq '${list}' and status eq 'active'` },
-    })) {
-      rows.push({ list, email: row.rowKey, status: 'active' });
-    }
-  }
-  return recipientsFrom(rows, lists);
-}
-
-/** This post's per-recipient ledger rows. */
-async function ledgerRowsFor(slug) {
-  const rows = [];
-  for await (const row of sends.listEntities({
-    queryOptions: { filter: `PartitionKey eq 'post-${slug}'` },
-  })) {
-    rows.push({ email: row.rowKey, status: row.status, attempts: Number(row.attempts ?? 0) });
-  }
-  return rows;
-}
-
-async function recordRecipient(slug, recipient, status, attempts) {
-  await sends.upsertEntity(
-    {
-      partitionKey: `post-${slug}`,
-      rowKey: recipient.email,
-      lists: recipient.lists.join(','),
-      status,
-      attempts,
-      at: new Date().toISOString(),
-    },
-    'Merge',
-  );
-}
+const ledgerRowsFor = (slug) => ledgerRows(sends, `post-${slug}`);
+const recordRecipient = (slug, recipient, status, attempts) => recordRow(sends, `post-${slug}`, recipient, status, attempts);
 
 /** A stable id per post and address: ACS treats a repeat with the same id as the same send. */
 function operationIdFor(slug, email) {
@@ -214,7 +154,7 @@ async function announce(post) {
   if (mode.to) {
     recipients = [{ email: mode.to.trim().toLowerCase(), lists: ['ciprianrarau'], allLists: ['ciprianrarau'] }];
   } else {
-    const all = await activeRecipients(lists);
+    const all = await activeRecipients(subscribers, lists);
     let ledger = mode.force ? [] : await ledgerRowsFor(post.slug);
     const stuck = stuckEmails(ledger);
     if (stuck.length > 0) console.warn(`  ${stuck.length} left "sending" by a run that died (may or may not have been mailed), not retried: ${stuck.join(', ')}`);
