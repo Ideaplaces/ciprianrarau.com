@@ -1,10 +1,20 @@
 ---
 list: tourcockpit
-subject: "TourCockpit news: Choose the name Faro says for your company"
+subject: "TourCockpit news: Add photos, tags and the days a tour runs"
 covered:
+  - "whats-new:add-photos-tags-and-the-days-a-tour-runs"
+  - "whats-new:book-a-call-or-write-to-us-from-the-menu"
+  - "whats-new:browse-every-tour-you-sell-with-its-photos"
   - "whats-new:choose-the-name-faro-says-for-your-company"
   - "whats-new:read-every-conversation-your-office-had-with-faro"
   - "whats-new:see-whether-a-phoned-booking-matches-the-mail"
+  - "whats-new:a-pickup-zone-typed-as-a-hotel-asks-which-hotel"
+  - "whats-new:a-tour-that-costs-nothing-reads-free"
+  - "whats-new:faro-books-more-of-your-operators-mails"
+  - "whats-new:faro-in-claude-keeps-none-of-your-words"
+  - "whats-new:fewer-free-seats-emails-on-the-weeks-you-book"
+  - "whats-new:send-faro-a-booking-slip-on-whatsapp"
+  - "whats-new:switch-to-your-storefront-from-the-header"
   - "whats-new:a-new-booking-starts-on-how-the-operator-usually-pays"
   - "whats-new:ask-faro-how-your-bookings-reach-you"
   - "whats-new:invite-tour-operators-from-your-board"
@@ -15,6 +25,18 @@ covered:
 ---
 
 What changed in TourCockpit since the last email.
+
+## [Add photos, tags and the days a tour runs](https://tourcockpit.com/whats-new/add-photos-tags-and-the-days-a-tour-runs)
+
+A tour's edit page now holds its photos, its tags and the days it usually runs, which your tour operators see on the tour's card.
+
+## [Book a call or write to us from the menu under your name](https://tourcockpit.com/whats-new/book-a-call-or-write-to-us-from-the-menu)
+
+Two new lines in the menu under your name reach the TourCockpit team, whatever your role.
+
+## [Browse every tour you sell, with its photos](https://tourcockpit.com/whats-new/browse-every-tour-you-sell-with-its-photos)
+
+All tours, beside By day at the top of your board, shows every tour you can sell, each with its photos, its tags and the price for your party.
 
 ## [Choose the name Faro says for your company](https://tourcockpit.com/whats-new/choose-the-name-faro-says-for-your-company)
 
@@ -28,26 +50,12 @@ As the Owner, you now find the latest conversations your office had with Faro at
 
 When a rep phones a booking in first and the tour operator's mail follows, Faro now compares the mail with the booking your office already made.
 
-## [A new booking starts on how the operator usually pays](https://tourcockpit.com/whats-new/a-new-booking-starts-on-how-the-operator-usually-pays)
+## [A pickup zone typed as a hotel asks which hotel you meant](https://tourcockpit.com/whats-new/a-pickup-zone-typed-as-a-hotel-asks-which-hotel)
 
-A new booking's payment now starts on the way its tour operator usually pays, taken from that operator's recent bookings, instead of always on PREPAID.
+When a booking's hotel is one of your pickup zones, the save now asks which of that zone's hotels you meant, instead of keeping the zone as if it were a hotel.
 
-## [Ask Faro how your bookings reach you](https://tourcockpit.com/whats-new/ask-faro-how-your-bookings-reach-you)
+## [A tour that costs nothing reads Free](https://tourcockpit.com/whats-new/a-tour-that-costs-nothing-reads-free)
 
-Faro now answers how your bookings reached the office, by each booking's Came by, such as WhatsApp, Phone, Email or Portal.
+A tour with an adult price of 0 now reads Free wherever it is sold: on the tour's card and its details, in the booking form and its total, in the prices, and in the Free seats email.
 
-## [Invite tour operators from your Daily Board](https://tourcockpit.com/whats-new/invite-tour-operators-from-your-board)
-
-![The invitation card opened from the Daily Board, with its QR code and the buttons to share it](https://tourcockpit.com/changelog/images/invite-tour-operators-from-your-board.png)
-
-Invite tour operators, at the top of the Daily Board, opens your own invitation card without going to Operators: its QR code, Share on WhatsApp, Copy and Save image.
-
-## [Ask Faro who cancelled a departure](https://tourcockpit.com/whats-new/ask-faro-who-cancelled-a-departure)
-
-Ask Faro who changed or cancelled a departure and it now finds a cancelled one too, with when and by whom.
-
-## [Faro offers the amount the guide collects on a cash booking](https://tourcockpit.com/whats-new/faro-offers-what-the-guide-collects)
-
-When you book with Faro and the guests pay cash on board, Faro now offers the amount for you: what the booking costs at the tour's prices, the most the guide can collect.
-
-And 2 more changes on [What's new](https://tourcockpit.com/whats-new).
+And 12 more changes on [What's new](https://tourcockpit.com/whats-new).
