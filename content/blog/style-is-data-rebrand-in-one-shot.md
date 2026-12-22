@@ -21,7 +21,7 @@ metadata:
 sites: [ideaplaces]
 ---
 
-This weekend [TourCockpit](https://tourcockpit.com), my booking platform for tour companies,
+This weekend [Faronord](https://faronord.com), my booking platform for tour companies,
 changed its brand. Not a button.
 Not a landing page refresh. The whole thing: the application, light and dark mode, the marketing
 website, the sign-in screen, the favicon, the social share cards, the printed PDF reports, and all
@@ -45,12 +45,12 @@ rebrand being a deploy.
 
 ## The lab: candidates you can live in
 
-I want TourCockpit recognised on sight across its industry, the way a certain orange means
+I want Faronord recognised on sight across its industry, the way a certain orange means
 Strava. You do not pick that colour from swatches. Swatches lie. A colour that looks confident on a
 palette card can flood a dense data screen and drown the information the screen exists to show.
 
 So instead of mockups, I put a brand lab inside the product itself.
-[It is live](https://tourcockpit.com/brand-lab), you can go play with it. A public page renders the real
+[It is live](https://faronord.com/brand-lab), you can go play with it. A public page renders the real
 screens with fixture data, and a panel switches the candidate palette, the heading face, the body
 face, light or dark. Because every component already reads tokens, a candidate is just a different
 set of values. The real product wears the costume. Nothing is redrawn.
@@ -104,7 +104,7 @@ The winner went back into the generator, so the source of truth survived the exc
 export replaced the token layer, and everything that reads it followed: every screen, both modes,
 the marketing site, the sign-in page, the icons, the PDFs.
 
-![tourcockpit.com the morning after: the marketing site followed the same tokens](/images/blog/style-is-data/marketing-after.jpg)
+![faronord.com the morning after: the marketing site followed the same tokens](/images/blog/style-is-data/marketing-after.jpg)
 
 The part that surprises people is the videos. The product's help videos and demos are generated,
 not recorded: a headless browser drives the real product and captures the screens, and the film
@@ -132,5 +132,5 @@ the look of the product can keep up with your understanding of who it is for.
 The rebrand was one shot. The years of never hard-coding a colour were the trigger being
 loaded.
 
-*TourCockpit and the style guide generator are part of [IdeaPlaces](https://ideaplaces.com), the
+*Faronord and the style guide generator are part of [IdeaPlaces](https://ideaplaces.com), the
 product portfolio I build with my son Luca.*

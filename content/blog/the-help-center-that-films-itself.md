@@ -3,7 +3,7 @@ title: "The Help Center That Films Itself"
 author: Ciprian Rarau
 publishDate: 2026-08-31T14:00:00Z
 category: Building
-excerpt: "Every help page in TourCockpit is written from the spec, rendered with the real product components, and topped with a narrated film in the reader's language. Nobody records anything. The whole thing regenerates on demand."
+excerpt: "Every help page in Faronord is written from the spec, rendered with the real product components, and topped with a narrated film in the reader's language. Nobody records anything. The whole thing regenerates on demand."
 image: /images/diagrams/the-help-center-that-films-itself-diagram-c1a59dc0.png
 substack: true
 tags:
@@ -25,7 +25,7 @@ Documentation has a dirty secret: it is a photograph of the product on the day s
 The product moves, the photograph does not, and six months later your help center is confidently
 explaining a screen that no longer exists.
 
-I refused to accept that for [TourCockpit](https://tourcockpit.com), so its help center works on a
+I refused to accept that for [Faronord](https://faronord.com), so its help center works on a
 different principle. A help page is not written about the product. It is built out of the product.
 And the film at the top of each page is not recorded by a person. It films itself.
 
@@ -59,7 +59,7 @@ every caption is computed from when the words are actually said.
 
 Press play on one yourself: [the pickup-times film in English](https://sttourcockpitmedia.blob.core.windows.net/video/help/pickup-times/en/v5/clip.mp4)
 or [the same film in Spanish](https://sttourcockpitmedia.blob.core.windows.net/video/help/pickup-times/es/v5/clip.mp4), or watch it where it lives on
-[the live help page](https://tourcockpit.com/help/pickup-times), where the language switcher swaps the words and the film together.
+[the live help page](https://faronord.com/help/pickup-times), where the language switcher swaps the words and the film together.
 
 The pictures come from the product itself. A headless browser drives the real application with
 seeded demo data, captures the screens the script talks about, and the renderer cuts them to the
@@ -96,7 +96,7 @@ something else.
 Because think about what the pipeline actually is: specs in, and out come explained pages built
 from real software, with a narrated, localized film per page, that stay current forever. Every SaaS
 company on earth has the same rot in their help center and the same fear of re-recording videos.
-This could be a product in itself. For now it ships inside TourCockpit, where a dispatcher in
+This could be a product in itself. For now it ships inside Faronord, where a dispatcher in
 Spanish or a reseller in English presses play and watches their own product explain itself, in
 their own language, exactly as it looks today.
 
@@ -104,6 +104,6 @@ The photograph problem dissolves once you stop taking photographs. Build the hel
 product, clock the film to the voice, and the documentation cannot lie about the software, because
 it is the software.
 
-*TourCockpit is part of [IdeaPlaces](https://ideaplaces.com), the product portfolio I build with my
-son Luca. The help center is live at [tourcockpit.com/help](https://tourcockpit.com/help), films
+*Faronord is part of [IdeaPlaces](https://ideaplaces.com), the product portfolio I build with my
+son Luca. The help center is live at [faronord.com/help](https://faronord.com/help), films
 included.*

@@ -1,9 +1,9 @@
 ---
-title: "In TourCockpit, the Database Decides Who Sees What"
+title: "In Faronord, the Database Decides Who Sees What"
 author: Ciprian Rarau
 publishDate: 2026-11-28T20:15:00Z
 category: Building
-excerpt: "TourCockpit can be used from the web, the API, WhatsApp, a phone call and Claude. Every one of those ends at the same place: Postgres, which refuses any row that belongs to another company."
+excerpt: "Faronord can be used from the web, the API, WhatsApp, a phone call and Claude. Every one of those ends at the same place: Postgres, which refuses any row that belongs to another company."
 image: /images/diagrams/security-at-the-database-level-diagram-59271b21.png
 substack: true
 sites: [ideaplaces, tourcockpit]
@@ -13,7 +13,7 @@ tags:
   - postgres
   - multi-tenant
   - ai-agents
-  - tourcockpit
+  - faronord
 metadata:
   featured: false
   showAuthor: true
@@ -22,7 +22,7 @@ metadata:
   showTags: true
 ---
 
-In [TourCockpit](https://tourcockpit.com), the user interface is the last thing I think about. The
+In [Faronord](https://faronord.com), the user interface is the last thing I think about. The
 API comes first, and everything the office does on the screen can be done through it. My agent
 uses it on WhatsApp and on a phone call, and Claude uses it through MCP.
 
@@ -33,7 +33,7 @@ the bookings of another tour company.
 I wanted to guarantee that nobody will access the wrong information, and the lowest level I could
 think of was the database itself.
 
-![Asking the TourCockpit database directly, with the app's own database user. No company set: 0 bookings. Company A set: 268, all of company A. Company A asks for company B's bookings: 0. Company A moves a booking into company B: refused by Postgres](/images/blog/security-at-the-database-level/proof.jpg)
+![Asking the Faronord database directly, with the app's own database user. No company set: 0 bookings. Company A set: 268, all of company A. Company A asks for company B's bookings: 0. Company A moves a booking into company B: refused by Postgres](/images/blog/security-at-the-database-level/proof.jpg)
 
 Here I talk to a local copy of the database directly, with the same user the app connects with. No
 company set, it shows nothing. Company A set, it shows only company A. Ask for company B and you get
@@ -84,13 +84,13 @@ lives in the app, with three roles: the admins and managers who run the office, 
 operators, the outside desks. A tour operator signs in to the same product and
 only sees their own bookings.
 
-The agents get nothing extra. When Claude connects to TourCockpit, or my agent answers on WhatsApp,
+The agents get nothing extra. When Claude connects to Faronord, or my agent answers on WhatsApp,
 it acts as a specific person, with that person's role. It can do everything that person can do, and
 nothing more. That's what lets me give the whole API to an agent.
 
 ## Put the guarantee in one place
 
-Every new way into TourCockpit gets the same protection, and nobody has to remember to add it. I
+Every new way into Faronord gets the same protection, and nobody has to remember to add it. I
 trust one place, the lowest one, and I test it.
 
 This API is the new UI, so the security had to move down to the database.

@@ -12,7 +12,7 @@ export const ACTIVE_COMPANIES: Company[] = [
     name: 'IdeaPlaces',
     role: 'Founder',
     context:
-      'The product portfolio company. TourCockpit, C3, Style Guide, and the rest, built with my son Luca as a two-person team running on an agent system.',
+      'The product portfolio company. Faronord, C3, Style Guide, and the rest, built with my son Luca as a two-person team running on an agent system.',
     url: 'https://ideaplaces.com',
   },
   {

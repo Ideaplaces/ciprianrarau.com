@@ -3,7 +3,7 @@ title: "The Usability Review That Writes Its Own Test Plan"
 author: Ciprian Rarau
 publishDate: 2026-12-02T23:58:00Z
 category: Building
-excerpt: "Nobody opens TourCockpit to check if it's usable. The product watches what customers click, keeps a made-up company that can walk every path, shoots it every morning and grades only what moved. I get a picture when there's a decision to take."
+excerpt: "Nobody opens Faronord to check if it's usable. The product watches what customers click, keeps a made-up company that can walk every path, shoots it every morning and grades only what moved. I get a picture when there's a decision to take."
 image: /images/diagrams/the-usability-review-that-writes-its-own-test-plan-diagram-9a9616ab.png
 substack: true
 tags:
@@ -28,7 +28,7 @@ what's hard. It happens once, before the launch, and the product keeps moving wh
 stays where it is. Six months later the screens the review looked at don't exist anymore, and the
 ones people use all day were never in it.
 
-We build [TourCockpit](https://tourcockpit.com) with a lot of agents and not much of our own time,
+We build [Faronord](https://faronord.com) with a lot of agents and not much of our own time,
 so somebody looking at it once was never going to work. I wanted a review that runs every morning,
 on the paths customers walk, on data that's the same every time, and that comes to me only when
 there's a decision to take. This is what it looks like when it has one:
