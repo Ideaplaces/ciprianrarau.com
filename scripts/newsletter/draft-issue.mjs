@@ -1,10 +1,10 @@
 /**
- * Drafts the next TourCockpit news issue, daily. Nothing here sends: the
+ * Drafts the next Faronord news issue, daily. Nothing here sends: the
  * draft is a pull request, and Chip merging it is the approval send-issue.mjs
  * checks for.
  *
- * Gathers what no earlier issue covered (tourcockpit.com's public What's new
- * feed and the posts marked for TourCockpit, issue.mjs), and when an issue is
+ * Gathers what no earlier issue covered (faronord.com's public What's new
+ * feed and the posts marked for Faronord, issue.mjs), and when an issue is
  * due writes it to content/newsletter/<id>.md on the branch
  * newsletter/tourcockpit-next:
  *
@@ -65,7 +65,7 @@ async function postAsk({ pr, file, count, since, subscribers }) {
   for await (const row of subscribers.listEntities({ queryOptions: { filter: `PartitionKey eq 'tourcockpit' and status eq 'active'` } })) all.push(row);
   const fresh = all.filter((row) => row.subscribedAt && new Date(row.subscribedAt) > since).length;
   const content = [
-    `<@${CHIP_DISCORD}> Needs from you: approve TourCockpit news (${count} item${count === 1 ? '' : 's'}). Read it, edit it if you like, and merge to send: ${pr}`,
+    `<@${CHIP_DISCORD}> Needs from you: approve Faronord news (${count} item${count === 1 ? '' : 's'}). Read it, edit it if you like, and merge to send: ${pr}`,
     `Read it as a page: https://github.com/${requireEnv('GITHUB_REPOSITORY')}/blob/${BRANCH}/${file}`,
     `Goes to ${all.length} active subscriber${all.length === 1 ? '' : 's'} on the tourcockpit list, ${fresh} new since the last issue.`,
   ].join('\n');
@@ -143,7 +143,7 @@ async function main() {
       return;
     }
     if (dryRun) return console.log(`Would refresh ${open.url} with ${candidates.length} item(s).`);
-    commitDraft(file, markdown, `TourCockpit news: ${candidates.length} items`);
+    commitDraft(file, markdown, `Faronord news: ${candidates.length} items`);
     console.log(`Refreshed ${open.url}: ${candidates.length} item(s).`);
     return;
   }
@@ -155,12 +155,12 @@ async function main() {
     return postAsk({ pr: '(new pull request)', file, count: candidates.length, since, subscribers });
   }
   git('checkout', '-q', '-B', BRANCH);
-  commitDraft(file, markdown, `TourCockpit news: ${candidates.length} items`);
+  commitDraft(file, markdown, `Faronord news: ${candidates.length} items`);
   const url = run('gh', [
     'pr', 'create', '--base', 'main', '--head', BRANCH,
-    '--title', `TourCockpit news: ${candidates.length} items`,
+    '--title', `Faronord news: ${candidates.length} items`,
     '--body', [
-      'The next TourCockpit news issue, drafted from the public What\'s new entries and the TourCockpit posts since the last issue.',
+      'The next Faronord news issue, drafted from the public What\'s new entries and the Faronord posts since the last issue.',
       '',
       'Merging this pull request is the approval: the hourly newsletter run then sends it to the tourcockpit list. Only a merge by Chip counts. Edit the file here first if you want; once you edit it, the daily drafter leaves it alone. Close it to skip; the next draft folds these items in.',
       '',

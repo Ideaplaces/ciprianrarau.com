@@ -1,10 +1,10 @@
 /**
- * The TourCockpit news issue: what goes in, when a draft is due, the draft
+ * The Faronord news issue: what goes in, when a draft is due, the draft
  * itself, and who may approve it. Pure functions, so the rules are tested
  * without GitHub, a table or a mailbox.
  *
- * An issue gathers the public What's new entries (tourcockpit.com's
- * /api/whats-new/feed) and the posts marked for TourCockpit since the last
+ * An issue gathers the public What's new entries (faronord.com's
+ * /api/whats-new/feed) and the posts marked for Faronord since the last
  * issue, and is sent only once Chip merges its pull request. Every item an
  * issue covers, the ones folded into its last line included, is listed in its
  * frontmatter, so the next issue starts after them.
@@ -14,7 +14,7 @@
 
 import matter from 'gray-matter';
 
-export const TOURCOCKPIT = 'https://tourcockpit.com';
+export const TOURCOCKPIT = 'https://faronord.com';
 export const BLOG_SITE = 'https://ciprianrarau.com';
 export const MAX_ITEMS = 8;
 export const APPROVER = 'crarau';
@@ -77,7 +77,7 @@ export function issueMarkdown(candidates, max = MAX_ITEMS) {
   const head = [
     '---',
     'list: tourcockpit',
-    `subject: ${JSON.stringify(`TourCockpit news: ${shown[0]?.title ?? ''}`)}`,
+    `subject: ${JSON.stringify(`Faronord news: ${shown[0]?.title ?? ''}`)}`,
     'covered:',
     ...candidates.map((c) => `  - ${JSON.stringify(c.id)}`),
     '---',
@@ -88,7 +88,7 @@ export function issueMarkdown(candidates, max = MAX_ITEMS) {
     ...(c.summary ? [c.summary] : []),
   ]);
   const tail = more > 0 ? [`And ${more} more change${more === 1 ? '' : 's'} on [What's new](${TOURCOCKPIT}/whats-new).`] : [];
-  return [head.join('\n'), 'What changed in TourCockpit since the last email.', ...items, ...tail].join('\n\n') + '\n';
+  return [head.join('\n'), 'What changed in Faronord since the last email.', ...items, ...tail].join('\n\n') + '\n';
 }
 
 const linkText = (text) => text.replace(/([[\]])/g, '\\$1');
@@ -120,8 +120,8 @@ export function approvedBy(pulls, sha) {
   );
 }
 
-/** TourCockpit links tagged with the issue, so a read shows up in TourCockpit's analytics. */
+/** Faronord links tagged with the issue, so a read shows up in Faronord's analytics. */
 export function tracked(html, campaign) {
   const utm = `utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=${campaign}`;
-  return html.replace(/href="(https:\/\/tourcockpit\.com[^"#]*)(#[^"]*)?"/g, (_, url, hash = '') => `href="${url}${url.includes('?') ? '&amp;' : '?'}${utm}${hash}"`);
+  return html.replace(/href="(https:\/\/faronord\.com[^"#]*)(#[^"]*)?"/g, (_, url, hash = '') => `href="${url}${url.includes('?') ? '&amp;' : '?'}${utm}${hash}"`);
 }

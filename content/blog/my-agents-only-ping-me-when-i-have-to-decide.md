@@ -21,7 +21,7 @@ I reached a conclusion: everything I'm doing these days is to align my agents wi
 
 ## Three ways an agent starts
 
-Some I start myself. I'm in a Claude Code conversation, building something with my son Luca, and other agents run from that conversation. Before anything is pushed, one reviews the code and another checks the tests. When a screen changes, an agent goes through TourCockpit.com in a real browser, the way our customers would. When we change the API, another agent checks that the errors still make sense to Faro, our assistant that does everything the screens do.
+Some I start myself. I'm in a Claude Code conversation, building something with my son Luca, and other agents run from that conversation. Before anything is pushed, one reviews the code and another checks the tests. When a screen changes, an agent goes through Faronord.com in a real browser, the way our customers would. When we change the API, another agent checks that the errors still make sense to Faro, our assistant that does everything the screens do.
 
 Some run on schedule. Every five minutes, one looks at the logs of our products. Another watches our CI. Once a week, one writes the product update.
 

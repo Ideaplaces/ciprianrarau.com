@@ -26,7 +26,7 @@ describe('listsForPost', () => {
     expect(listsForPost(undefined)).toEqual(['ciprianrarau']);
   });
 
-  it('never mails the tourcockpit list a post: its readers get the post in the TourCockpit news issue', () => {
+  it('never mails the tourcockpit list a post: its readers get the post in the Faronord news issue', () => {
     expect(listsForPost(['tourcockpit', 'ideaplaces'])).toEqual(['ciprianrarau', 'ideaplaces']);
   });
 });
@@ -65,7 +65,7 @@ describe('postUrlFor', () => {
   });
 
   it('links the post on the site they subscribed on otherwise', () => {
-    expect(postUrlFor({ email: 'b', lists: ['tourcockpit'] }, 'p')).toBe('https://tourcockpit.com/blog/p');
+    expect(postUrlFor({ email: 'b', lists: ['tourcockpit'] }, 'p')).toBe('https://faronord.com/blog/p');
     expect(postUrlFor({ email: 'c', lists: ['ideaplaces'] }, 'p')).toBe('https://ideaplaces.com/blog/p');
   });
 });
@@ -73,9 +73,9 @@ describe('postUrlFor', () => {
 describe('subscribedOnLine', () => {
   it('names where they signed up, in words', () => {
     expect(subscribedOnLine(['ciprianrarau'])).toBe('ciprianrarau.com');
-    expect(subscribedOnLine(['ciprianrarau', 'tourcockpit'])).toBe('ciprianrarau.com and tourcockpit.com');
+    expect(subscribedOnLine(['ciprianrarau', 'tourcockpit'])).toBe('ciprianrarau.com and faronord.com');
     expect(subscribedOnLine(['ciprianrarau', 'ideaplaces', 'tourcockpit'])).toBe(
-      'ciprianrarau.com, ideaplaces.com and tourcockpit.com',
+      'ciprianrarau.com, ideaplaces.com and faronord.com',
     );
   });
 });

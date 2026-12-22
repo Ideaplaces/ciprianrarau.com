@@ -16,12 +16,12 @@
 export const SITE_URLS = {
   ciprianrarau: 'https://ciprianrarau.com',
   ideaplaces: 'https://ideaplaces.com',
-  tourcockpit: 'https://tourcockpit.com',
+  tourcockpit: 'https://faronord.com',
 };
 
 export const ALL_LISTS = Object.keys(SITE_URLS);
 
-/** Lists a post never mails: the tourcockpit list hears about posts in the TourCockpit news issue (issue.mjs). */
+/** Lists a post never mails: the tourcockpit list hears about posts in the Faronord news issue (issue.mjs). */
 export const ISSUE_LISTS = ['tourcockpit'];
 
 /** The lists a post is announced to: ciprianrarau first, then its sites, known ones only, once each. */
@@ -66,7 +66,7 @@ export function postUrlFor(recipient, slug) {
   return `${SITE_URLS[list]}/blog/${slug}`;
 }
 
-/** "ciprianrarau.com", "ciprianrarau.com and tourcockpit.com", "a, b and c". */
+/** "ciprianrarau.com", "ciprianrarau.com and faronord.com", "a, b and c". */
 export function subscribedOnLine(lists) {
   const hosts = lists.filter((l) => l in SITE_URLS).map((l) => SITE_URLS[l].replace('https://', ''));
   if (hosts.length === 0) return 'ciprianrarau.com';

@@ -14,8 +14,8 @@ const feed = [
     category: 'feature',
     title: 'The cash box says what is left',
     summary: 'The board counts the cash still to collect.',
-    image: { src: 'https://tourcockpit.com/changelog/images/cash.png', alt: 'The cash box' },
-    url: 'https://tourcockpit.com/whats-new/cash-box',
+    image: { src: 'https://faronord.com/changelog/images/cash.png', alt: 'The cash box' },
+    url: 'https://faronord.com/whats-new/cash-box',
     publishedAt: '2026-12-10',
     announcedAt: '2026-12-10',
   },
@@ -27,28 +27,28 @@ const UNSUBSCRIBE = 'https://ciprianrarau.com/unsubscribe?token=reader.sig';
 
 describe('the issue email', () => {
   it('links each item with the issue tagged, holds its screenshot to the column, and keeps the unsubscribe as it is', async () => {
-    const { html } = await renderIssueEmail(issue, UNSUBSCRIBE, 'tourcockpit.com');
-    expect(html).toContain('href="https://tourcockpit.com/whats-new/cash-box?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=tourcockpit-2026-12-17"');
-    expect(html).toMatch(/<img[^>]*src="https:\/\/tourcockpit\.com\/changelog\/images\/cash\.png"[^>]*max-width:100%/);
+    const { html } = await renderIssueEmail(issue, UNSUBSCRIBE, 'faronord.com');
+    expect(html).toContain('href="https://faronord.com/whats-new/cash-box?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=tourcockpit-2026-12-17"');
+    expect(html).toMatch(/<img[^>]*src="https:\/\/faronord\.com\/changelog\/images\/cash\.png"[^>]*max-width:100%/);
     expect(html).toContain('href="https://ciprianrarau.com/unsubscribe?token=reader.sig"');
-    expect(html).toContain('subscribed on <!-- -->tourcockpit.com');
+    expect(html).toContain('subscribed on <!-- -->faronord.com');
   });
 
   it('has a plain text part with every link written out and no image lines', async () => {
-    const { text } = await renderIssueEmail(issue, UNSUBSCRIBE, 'tourcockpit.com');
-    expect(text).toContain('The cash box says what is left\nhttps://tourcockpit.com/whats-new/cash-box');
+    const { text } = await renderIssueEmail(issue, UNSUBSCRIBE, 'faronord.com');
+    expect(text).toContain('The cash box says what is left\nhttps://faronord.com/whats-new/cash-box');
     expect(text).not.toContain('![');
     expect(text).not.toContain('changelog/images/cash.png');
     expect(text).toContain(`Unsubscribe: ${UNSUBSCRIBE}`);
   });
 
   it('writes a bracketed title out plainly', () => {
-    expect(plainText('## [Pickups \\[beta\\]](https://tourcockpit.com/whats-new/b)')).toBe('Pickups [beta]\nhttps://tourcockpit.com/whats-new/b');
+    expect(plainText('## [Pickups \\[beta\\]](https://faronord.com/whats-new/b)')).toBe('Pickups [beta]\nhttps://faronord.com/whats-new/b');
   });
 
   it('turns an inline link into its words and its address', () => {
-    expect(plainText("And 3 more changes on [What's new](https://tourcockpit.com/whats-new).")).toBe(
-      "And 3 more changes on What's new (https://tourcockpit.com/whats-new).",
+    expect(plainText("And 3 more changes on [What's new](https://faronord.com/whats-new).")).toBe(
+      "And 3 more changes on What's new (https://faronord.com/whats-new).",
     );
   });
 });

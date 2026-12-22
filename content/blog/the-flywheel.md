@@ -22,7 +22,7 @@ The first chart is the one I care about. For every 1,000 words I dictate, what s
 
 ## C3 starts the work
 
-C3 is my orchestrator, and most of its agents run before I'm up. On [TourCockpit](https://tourcockpit.com), one of them reads every merged pull request against the specs each morning, and another writes the help pages for what shipped. Then a second agent judges the help the first one wrote.
+C3 is my orchestrator, and most of its agents run before I'm up. On [Faronord](https://faronord.com), one of them reads every merged pull request against the specs each morning, and another writes the help pages for what shipped. Then a second agent judges the help the first one wrote.
 
 In the week of October 4, 44% of the output came from sessions C3 started, before I said anything.
 

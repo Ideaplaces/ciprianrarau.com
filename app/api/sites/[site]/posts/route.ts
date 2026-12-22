@@ -1,6 +1,6 @@
 /**
  * The posts one site shows, as JSON: the shared blog's feed for
- * ideaplaces.com and tourcockpit.com, each reading only the posts marked for
+ * https://ideaplaces.com and https://faronord.com, each reading only the posts marked for
  * it in frontmatter `sites`. Static, rebuilt with the site; the same CORS
  * posture as /api/posts. A site that does not exist is a 404.
  * Spec: docs.ideaplaces.com/active-projects/website/shared-blog

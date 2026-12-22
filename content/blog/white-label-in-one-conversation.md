@@ -20,7 +20,7 @@ metadata:
   showDate: true
 ---
 
-My first customer does not care about my product's name. Why would they? Their resellers know *their* name. So when the ask came in, it was the most reasonable ask in the world: when a tour operator opens [TourCockpit](https://tourcockpit.com), it should say the customer's name, on the customer's own subdomain, with the product reduced to a quiet "powered by" underneath.
+My first customer does not care about my product's name. Why would they? Their resellers know *their* name. So when the ask came in, it was the most reasonable ask in the world: when a tour operator opens [Faronord](https://faronord.com), it should say the customer's name, on the customer's own subdomain, with the product reduced to a quiet "powered by" underneath.
 
 In the old world this is a quarter of infrastructure work. Wildcard DNS, certificates, session cookies that survive crossing subdomains, login flows that land people on the right host, a middleware that keeps signed-in users off the naked domain. Every layer touches a different specialist.
 

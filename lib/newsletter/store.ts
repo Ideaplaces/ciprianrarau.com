@@ -9,8 +9,8 @@
  * record so a later re-import can never resurrect someone who opted out.
  *
  * Without NEWSLETTER_STORAGE_CONNECTION_STRING (local dev, CI, tests) every
- * operation logs and succeeds, same pattern as TourCockpit's magic-link
- * email: the app stays fully usable with no cloud dependency.
+ * operation logs and succeeds, same pattern as Faronord's magic-link
+ * email (https://github.com/Ideaplaces/ideaplaces-tour-platform): the app stays fully usable with no cloud dependency.
  */
 
 import { TableClient } from '@azure/data-tables';

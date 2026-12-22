@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { approvedBy, coveredIds, issueCandidates, issueDue, issueMarkdown, tracked } from '../../scripts/newsletter/issue.mjs';
 
-// The TourCockpit news issue: what goes in, when a draft is due, what the
+// The Faronord news issue: what goes in, when a draft is due, what the
 // draft says, and who may approve it.
 // Spec: docs.ideaplaces.com/active-projects/website/shared-blog#tourcockpit-news
 
@@ -13,8 +13,8 @@ const entry = (slug: string, over: Record<string, unknown> = {}) => ({
   category: 'improvement',
   title: `Entry ${slug}`,
   summary: `What ${slug} does.`,
-  image: { src: `https://tourcockpit.com/changelog/images/${slug}.png`, alt: `${slug} screen` },
-  url: `https://tourcockpit.com/whats-new/${slug}`,
+  image: { src: `https://faronord.com/changelog/images/${slug}.png`, alt: `${slug} screen` },
+  url: `https://faronord.com/whats-new/${slug}`,
   publishedAt: '2026-12-10',
   announcedAt: '2026-12-10',
   ...over,
@@ -26,7 +26,7 @@ const post = (slug: string, over: Record<string, unknown> = {}) => ({
 });
 
 describe('issueCandidates', () => {
-  it('takes public entries and TourCockpit posts since the floor, and drops what an earlier issue covered', () => {
+  it('takes public entries and Faronord posts since the floor, and drops what an earlier issue covered', () => {
     const got = issueCandidates({
       feed: [entry('a'), entry('old', { announcedAt: '2026-11-20' }), entry('done')],
       posts: [post('p'), post('other-site', { sites: ['ideaplaces'] })],
@@ -97,9 +97,9 @@ describe('issueMarkdown', () => {
 
   it('lists the first eight with their picture and link, and folds the rest into one line', () => {
     expect(md.match(/^## /gm)).toHaveLength(8);
-    expect(md).toContain('## [Post p](https://tourcockpit.com/blog/p)');
-    expect(md).toContain('![e9 screen](https://tourcockpit.com/changelog/images/e9.png)');
-    expect(md).toContain("And 3 more changes on [What's new](https://tourcockpit.com/whats-new).");
+    expect(md).toContain('## [Post p](https://faronord.com/blog/p)');
+    expect(md).toContain('![e9 screen](https://faronord.com/changelog/images/e9.png)');
+    expect(md).toContain("And 3 more changes on [What's new](https://faronord.com/whats-new).");
   });
 
   it('records every item it covers, folded ones included, so the next issue starts after them', () => {
@@ -107,7 +107,7 @@ describe('issueMarkdown', () => {
   });
 
   it('is a tourcockpit issue with a subject named after its first item', () => {
-    expect(md).toMatch(/^---\nlist: tourcockpit\nsubject: "TourCockpit news: Post p"\n/);
+    expect(md).toMatch(/^---\nlist: tourcockpit\nsubject: "Faronord news: Post p"\n/);
   });
 });
 
@@ -159,21 +159,21 @@ describe('the same entry twice in the feed', () => {
 describe('a title with brackets', () => {
   it('stays one link in the draft', () => {
     const md = issueMarkdown(issueCandidates({ feed: [entry('b', { title: 'Pickups [beta] on the board' })], posts: [], covered: new Set(), floor: FLOOR, now: NOW }));
-    expect(md).toContain('## [Pickups \\[beta\\] on the board](https://tourcockpit.com/whats-new/b)');
+    expect(md).toContain('## [Pickups \\[beta\\] on the board](https://faronord.com/whats-new/b)');
   });
 });
 
 describe('tracked', () => {
   it('puts the tags before a fragment, so the page still scrolls to it', () => {
-    expect(tracked('<a href="https://tourcockpit.com/help/board#cash">x</a>', 'i')).toBe(
-      '<a href="https://tourcockpit.com/help/board?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=i#cash">x</a>',
+    expect(tracked('<a href="https://faronord.com/help/board#cash">x</a>', 'i')).toBe(
+      '<a href="https://faronord.com/help/board?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=i#cash">x</a>',
     );
   });
 
 
-  it('tags TourCockpit links with the issue, and leaves the unsubscribe alone', () => {
-    expect(tracked('<a href="https://tourcockpit.com/whats-new/a">x</a><a href="https://ciprianrarau.com/unsubscribe?token=t">u</a>', 'tourcockpit-2026-12-17')).toBe(
-      '<a href="https://tourcockpit.com/whats-new/a?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=tourcockpit-2026-12-17">x</a><a href="https://ciprianrarau.com/unsubscribe?token=t">u</a>',
+  it('tags Faronord links with the issue, and leaves the unsubscribe alone', () => {
+    expect(tracked('<a href="https://faronord.com/whats-new/a">x</a><a href="https://ciprianrarau.com/unsubscribe?token=t">u</a>', 'tourcockpit-2026-12-17')).toBe(
+      '<a href="https://faronord.com/whats-new/a?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=tourcockpit-2026-12-17">x</a><a href="https://ciprianrarau.com/unsubscribe?token=t">u</a>',
     );
   });
 });

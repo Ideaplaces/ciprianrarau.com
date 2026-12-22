@@ -3,7 +3,7 @@
 title: "Faro reads the emails now"
 publishDate: 2026-12-08T14:47:07Z
 author: Ciprian Rarau
-excerpt: "TourCockpit has been in production for two and a half months. Kalitravel in Fuerteventura uses it daily, and more than $200,000 worth of tickets have gone through it so far."
+excerpt: "Faronord has been in production for two and a half months. Kalitravel in Fuerteventura uses it daily, and more than $200,000 worth of tickets have gone through it so far."
 image: /images/diagrams/faro-reads-the-emails-now-diagram-1f462fb0.png
 category: Building
 tags: []
@@ -11,9 +11,9 @@ substack: false
 draft: true
 ---
 
-TourCockpit has been in production for two and a half months. Kalitravel in Fuerteventura uses it daily, and more than $200,000 worth of tickets have gone through it so far.
+Faronord has been in production for two and a half months. Kalitravel in Fuerteventura uses it daily, and more than $200,000 worth of tickets have gone through it so far.
 
-Faro is the intelligence inside TourCockpit, the next frontier for us. A request can come to it from a person over text, over voice, from ChatGPT or from Claude, and Faro handles it. And it's in production right now processing emails. That's the most surprising sticky thing for me.
+Faro is the intelligence inside Faronord, the next frontier for us. A request can come to it from a person over text, over voice, from ChatGPT or from Claude, and Faro handles it. And it's in production right now processing emails. That's the most surprising sticky thing for me.
 
 ## The emails
 
@@ -40,4 +40,4 @@ flowchart TB
 
 Right now Faro is processing the emails of two tour operators. The other ones are in learning.
 
-I'm enjoying so much building this with Luca, my son. TourCockpit went from first commit to a customer running on it in four months.
+I'm enjoying so much building this with Luca, my son. Faronord went from first commit to a customer running on it in four months.

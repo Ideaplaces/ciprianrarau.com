@@ -65,7 +65,7 @@ export type NewPostEmailProps = {
   introMarkdown: string;
   postUrl: string;
   unsubscribeUrl: string;
-  /** Where this recipient signed up, in words: "ciprianrarau.com and tourcockpit.com". */
+  /** Where this recipient signed up, in words: "ciprianrarau.com and faronord.com". */
   subscribedOn: string;
 };
 
