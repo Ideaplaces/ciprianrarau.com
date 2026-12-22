@@ -21,7 +21,7 @@ export type Site = (typeof SITES)[number];
 export const SITE_URLS: Record<Site | 'ciprianrarau', string> = {
   ciprianrarau: 'https://ciprianrarau.com',
   ideaplaces: 'https://ideaplaces.com',
-  tourcockpit: 'https://tourcockpit.com',
+  tourcockpit: 'https://faronord.com',
 };
 
 export const HOME = SITE_URLS.ciprianrarau;

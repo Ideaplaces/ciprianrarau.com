@@ -8,7 +8,7 @@ name: Newsletter
 on:
   schedule:
     - cron: '20 * * * *'
-  # Chip's merge of a TourCockpit news issue sends it now, not at the next
+  # Chip's merge of a Faronord news issue sends it now, not at the next
   # scheduled run, which GitHub fires irregularly.
   push:
     branches: [main]
@@ -63,9 +63,9 @@ jobs:
           NEWSLETTER_STORAGE_CONNECTION_STRING: ${{ secrets.NEWSLETTER_STORAGE_CONNECTION_STRING }}
           NEWSLETTER_UNSUBSCRIBE_SECRET: ${{ secrets.NEWSLETTER_UNSUBSCRIBE_SECRET }}
 
-      # TourCockpit news: an issue in content/newsletter/ goes out once Chip
+      # Faronord news: an issue in content/newsletter/ goes out once Chip
       # merged its pull request (scripts/newsletter/send-issue.mjs).
-      - name: Send approved TourCockpit news
+      - name: Send approved Faronord news
         if: ${{ !cancelled() && github.event.inputs.slug == '' }}
         run: npx tsx scripts/newsletter/send-issue.mjs --auto
         env:

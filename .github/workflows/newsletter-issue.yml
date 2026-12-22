@@ -1,6 +1,6 @@
-name: TourCockpit news draft
+name: Faronord news draft
 
-# Drafts the next TourCockpit news issue as a pull request once one is due
+# Drafts the next Faronord news issue as a pull request once one is due
 # (scripts/newsletter/draft-issue.mjs) and asks Chip on Discord. Nothing is
 # sent here: his merge is the approval, and newsletter.yml sends it.
 # Spec: docs.ideaplaces.com/active-projects/website/shared-blog#tourcockpit-news
@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   draft:
-    name: Draft TourCockpit news
+    name: Draft Faronord news
     runs-on: ubuntu-latest
     steps:
       - name: Token for the draft pull request
@@ -63,6 +63,6 @@ jobs:
           webhook: ${{ secrets.DISCORD_WEBHOOK_CHIP_LUCA }}
           bot-token: ${{ secrets.DISCORD_BOT_TOKEN }}
           status: ${{ job.status }}
-          title: TourCockpit news draft failed
+          title: Faronord news draft failed
           footer: production | ciprianrarau.com
           mention: "<@908834861526175844>"

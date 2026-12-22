@@ -1,12 +1,12 @@
 /**
- * The TourCockpit news sender. Sends each issue in content/newsletter/ that
+ * The Faronord news sender. Sends each issue in content/newsletter/ that
  * Chip approved (its pull request merged by him, issue.mjs `approvedBy`) and
  * that the `sends` ledger has not closed, to the active `tourcockpit` list.
  *
  * Every recipient's mail is registered before the first one goes, so a
  * tracking refusal stops the run red without spending anyone's tries.
  * Per recipient: the issue rendered with their unsubscribe link, registered
- * with TourCockpit's email ledger for the open pixel and the wrapped links
+ * with Faronord's email ledger for the open pixel and the wrapped links
  * (tracking.mjs; no tracked HTML, no mail), sent through ACS as
  * chip@ciprianrarau.com with an operation id made from the issue and the
  * address, then the outcome recorded there. The per-recipient rows under
@@ -153,7 +153,7 @@ async function send(issue) {
   console.log(`Issue: ${issue.id} ("${issue.subject}"), ${recipients.length} recipient(s)${mode.to ? ' (test send)' : ''}`);
   if (mode.dryRun) {
     for (const r of recipients) log(`  would send to ${r.email}`);
-    const { html } = await renderIssueEmail(issue, `${SITE}/unsubscribe?token=preview`, 'tourcockpit.com');
+    const { html } = await renderIssueEmail(issue, `${SITE}/unsubscribe?token=preview`, 'faronord.com');
     const previewPath = path.join(process.cwd(), `newsletter-preview-${issue.id}.html`);
     fs.writeFileSync(previewPath, html);
     console.log(`Dry run: nothing sent. Preview written to ${previewPath}`);

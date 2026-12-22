@@ -5,7 +5,7 @@ describe('getPost', () => {
   it('reads a real post with its date as an ISO string and every other field kept', () => {
     const post = getPost('security-at-the-database-level');
     expect(post?.frontmatter.publishDate).toBe('2026-11-28T20:15:00.000Z');
-    expect(post?.frontmatter.title).toBe('In TourCockpit, the Database Decides Who Sees What');
+    expect(post?.frontmatter.title).toBe('In Faronord, the Database Decides Who Sees What');
     expect(post?.frontmatter.draft).toBe(false);
   });
 });

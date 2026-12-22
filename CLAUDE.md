@@ -194,13 +194,13 @@ showing value." Reference posts: `style-is-data-rebrand-in-one-shot.md` and
 
 - **First person singular** (`I`, `my`, `me`). Not `we`.
 - **No client names**: use generic terms (`a healthcare startup`, `a SaaS company`). Exceptions: WISK.ai, IdeaPlaces, well-known tools (AWS, Stripe, etc.).
-- **Anything IdeaPlaces is fair game, by name, with links.** Chip holds full IP on the IdeaPlaces portfolio, so posts should name the products and link to them (tourcockpit.com, styleguide.ideaplaces.com, ideaplaces.com, and the rest). Chip, 2026-08-31: "for any project that is there, you can put links to it, to all of them." Public product pages only; never internal URLs, keys, or customer data.
+- **Anything IdeaPlaces is fair game, by name, with links.** Chip holds full IP on the IdeaPlaces portfolio, so posts should name the products and link to them (faronord.com, styleguide.ideaplaces.com, ideaplaces.com, and the rest). Chip, 2026-08-31: "for any project that is there, you can put links to it, to all of them." Public product pages only; never internal URLs, keys, or customer data.
 - **No team member names** in prose.
 - **No markdown tables** in posts that sync to Substack (Substack API does not support them).
 - **`sites` names the other sites a post is on.** `sites: [ideaplaces, tourcockpit]` in the
-  frontmatter puts the post on ideaplaces.com/blog and tourcockpit.com/blog, rendered there from this
+  frontmatter puts the post on ideaplaces.com/blog and faronord.com/blog, rendered there from this
   one source through `/api/sites/<site>/posts`; ciprianrarau.com is always implied. A post about
-  TourCockpit carries `tourcockpit`; everything carries `ideaplaces`. An unknown name fails the unit
+  Faronord carries `tourcockpit`; everything carries `ideaplaces`. An unknown name fails the unit
   tests. The newsletter sends the post once to the union of those sites' lists (Chip, 2026-12-02).
   Spec: docs.ideaplaces.com/active-projects/website/shared-blog
 - **Keep `excerpt` under 255 characters.** It becomes the Substack subtitle, and Substack
@@ -262,7 +262,7 @@ newsletter anymore; it remains only behind the contact form.
   with slug, seconds the tab was actually visible, and max scroll depth,
   sent on tab-hide/leave via sendBeacon; take max(seconds) per `read_id`
   when analyzing.
-- **TourCockpit news (2026-12-17)**: the tourcockpit list no longer gets post
+- **Faronord news (2026-12-17)**: the tourcockpit list no longer gets post
   emails; it gets an issue drafted daily as a pull request from
   `newsletter/tourcockpit-next` (`scripts/newsletter/draft-issue.mjs`) and sent
   hourly once merged (`send-issue.mjs`). **Never merge, approve or arm

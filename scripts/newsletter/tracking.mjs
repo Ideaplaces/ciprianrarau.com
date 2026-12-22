@@ -1,5 +1,5 @@
 /**
- * Open and click tracking for the issue, through TourCockpit's email ledger
+ * Open and click tracking for the issue, through Faronord's email ledger
  * (`/api/jobs/outreach-email`): register each mail first and send the HTML
  * that comes back, with its pixel and wrapped links; record the outcome after.
  * A registration that does not hand back tracked HTML is an error, so the
@@ -38,7 +38,7 @@ export async function recordOutcome(outcome, deps) {
 
 /** Before an issue's first send: the route takes this secret and this sender, and tracking is on. */
 export async function checkTracking(deps) {
-  const probe = { key: 'newsletter-check', from: 'chip@ciprianrarau.com', to: 'check@example.com', subject: 'check', plainText: 'check', html: '<html><body><a href="https://tourcockpit.com/">check</a></body></html>' };
+  const probe = { key: 'newsletter-check', from: 'chip@ciprianrarau.com', to: 'check@example.com', subject: 'check', plainText: 'check', html: '<html><body><a href="https://faronord.com/">check</a></body></html>' };
   const json = await call('POST', probe, deps, '?dryRun=1');
   if (typeof json.html !== 'string') throw new Error('tracking check gave no tracked HTML');
 }
