@@ -3,7 +3,6 @@ import path from 'node:path';
 
 const config: NextConfig = {
   output: 'standalone',
-  eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
   outputFileTracingRoot: path.join(__dirname),
   images: {
